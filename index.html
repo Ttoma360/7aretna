@@ -1,119 +1,103 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a29"><meta name="description" content="حارتنا — عالم اجتماعي عربي صغير للاستكشاف واللعب.">
-<title>حارتنا — عالمك الصغير</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#172b55"><meta name="description" content="حارتنا — عالم اجتماعي عربي للاستكشاف واللعب">
+<title>حارتنا | عالمك وأصحابك</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
-:root{--bg:#101a29;--panel:#18283c;--panel2:#223850;--line:#3b526c;--gold:#f4c96d;--cream:#f8f1df;--muted:#afbdcc;--green:#77c49a}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font-family:Cairo,sans-serif;overflow:hidden}button,input,select{font:inherit}button{cursor:pointer}
-html,body{width:100%;height:100%;min-height:100%;overscroll-behavior:none}#app{height:100vh;height:100dvh;min-height:0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
-header{height:60px;flex-shrink:0;background:#111d2c;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 15px;gap:10px;z-index:2}
-.brand{font-size:21px;font-weight:900;white-space:nowrap}.brand span{color:var(--gold)}.topstats{display:flex;gap:7px;align-items:center}.pill{border:1px solid var(--line);background:#1b2c41;color:var(--cream);padding:6px 11px;border-radius:30px;font-size:11px;white-space:nowrap}.gold{color:var(--gold)}
-main{display:flex;flex:1;min-height:0;position:relative}
-#worldWrap{flex:1 1 auto;min-width:0;min-height:240px;position:relative;overflow:hidden;background:#a6d1d4}
-canvas{width:100%;height:100%;display:block}
-.hud{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:6px;pointer-events:none}.hud span{background:#142338df;border:1px solid #ffffff35;border-radius:9px;padding:5px 9px;font-size:10px;box-shadow:0 3px 10px #0002}
-.zone-title{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#fff;color:#1a2a3d;border-radius:20px;padding:5px 14px;font-size:11px;font-weight:900;white-space:nowrap;box-shadow:0 4px 14px #0003}
-.chat{position:absolute;bottom:10px;right:10px;width:min(310px,calc(100% - 20px));background:#101d2be8;border:1px solid #ffffff35;border-radius:12px;overflow:hidden;backdrop-filter:blur(8px)}
-.chat-log{height:82px;overflow:auto;padding:7px 10px;font-size:10px;line-height:1.8}.chat-line b{color:var(--gold)}.chat-form{display:flex;border-top:1px solid #ffffff2a}.chat-form input{flex:1;min-width:0;background:transparent;border:0;color:white;padding:8px 10px;font-size:11px;outline:none}.chat-form button{background:var(--gold);color:#192536;border:0;padding:0 13px;font-weight:900;font-size:11px}
-.sidebar{width:270px;flex-shrink:0;background:#142235;border-right:1px solid var(--line);padding:11px;display:flex;flex-direction:column;gap:9px;overflow:auto}
-.profile{display:flex;align-items:center;gap:9px}.avatar{width:42px;height:42px;border-radius:12px;background:#f0c36d;display:grid;place-items:center;font-size:25px;border:2px solid #fff7}.profile strong{display:block;font-size:12px}.profile small{display:block;color:var(--muted);font-size:9px}
-.panel{background:#1a2b41;border:1px solid #344a63;border-radius:11px;padding:9px}.panel h3{font-size:11px;margin:0 0 8px;color:#f5d38c}.panel p{font-size:10px;color:#c2ccda;line-height:1.8;margin:0}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:118px;margin:auto}.controls button{height:29px;border:1px solid #49617d;background:#253b56;color:white;border-radius:7px}.controls button:nth-child(1){grid-column:2}.controls button:nth-child(2){grid-column:1;grid-row:2}.controls button:nth-child(3){grid-column:2;grid-row:2}.controls button:nth-child(4){grid-column:3;grid-row:2}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px}.smallbtn,.widebtn{background:#253b56;border:1px solid #4a6380;color:white;border-radius:8px;padding:8px 5px;font-size:10px}.smallbtn:hover,.widebtn:hover{border-color:var(--gold);color:var(--gold)}.widebtn{width:100%;margin-top:6px}
-.task{display:flex;justify-content:space-between;align-items:center;font-size:10px;padding:4px 0;color:#d5deea}.task button{background:#3a4c60;border:0;border-radius:6px;color:#f5d38c;padding:4px 7px;font-size:9px}
-.modal{position:absolute;inset:0;background:#07101dcc;display:none;align-items:center;justify-content:center;padding:14px;z-index:10;overflow:auto}.modal.show{display:flex}.dialog{width:min(470px,100%);max-height:92%;overflow:auto;background:#17283d;border:1px solid #58708e;border-radius:16px;padding:18px;box-shadow:0 20px 60px #0008}.dialog h2{margin:0 0 7px;font-size:19px}.dialog p{color:#bfcbda;font-size:11px;line-height:1.9}.dialog input,.dialog select{width:100%;background:#0d1928;border:1px solid #4c617d;color:white;padding:10px;border-radius:8px;margin:5px 0 10px}.dialog button{background:var(--gold);border:0;color:#192536;border-radius:8px;padding:9px 14px;font-weight:900;font-size:11px}.dialog .secondary{background:#2b405a;color:#fff;margin-right:5px}.option-row{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0}.choice{background:#233a54!important;color:#fff!important;border:1px solid #506984!important}.choice.selected{border-color:var(--gold)!important;color:var(--gold)!important}
-.itemgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.item{background:#20334a;border:1px solid #3e5874;border-radius:10px;padding:10px;text-align:center}.item .emoji{font-size:27px}.item strong{display:block;font-size:11px}.item small{color:var(--muted);font-size:9px}.item button{display:block;width:100%;margin-top:7px}
-.toast{position:absolute;top:60px;left:50%;transform:translateX(-50%);background:#f5d38c;color:#1b2938;padding:7px 14px;border-radius:30px;font-size:11px;font-weight:900;opacity:0;transition:.2s;pointer-events:none;z-index:20;white-space:nowrap}.toast.show{opacity:1}
-#mobileBar{display:none}
-@media(max-width:780px){.sidebar{width:205px;padding:8px;gap:7px}.panel{padding:7px}.topstats .pill:first-child{display:none}}
-@media(max-width:560px){main{flex-direction:column;min-height:0;overflow:hidden}#worldWrap{flex:1 1 0;min-height:260px;height:calc(100dvh - 205px);width:100%;position:relative}#world{width:100%;height:100%;touch-action:pan-y}.sidebar{width:100%;height:143px;flex-shrink:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:42px 1fr;overflow:hidden;padding:7px;gap:6px}.profile{grid-column:1;grid-row:1}.sidebar .panel:nth-of-type(1){grid-column:2;grid-row:1/3}.sidebar .panel:nth-of-type(2){display:none}.sidebar .panel:nth-of-type(3){display:none}.sidebar .panel:nth-of-type(4){display:none}.controls{width:110px}.controls button{height:27px}.chat{width:min(260px,calc(100% - 16px));right:8px;bottom:8px}.chat-log{height:55px}.zone-title{top:7px}.hud{top:7px;right:7px}.hud span{font-size:9px;padding:4px 7px}.brand{font-size:18px}header{height:52px;padding:0 9px}.pill{padding:5px 8px;font-size:9px}}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+:root{--glass:rgba(19,43,83,.72);--edge:rgba(196,230,255,.58);--blue:#65caff;--gold:#ffd66e}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Cairo,Arial,sans-serif;background:#172b55;color:#fff}button,input{font:inherit}button{cursor:pointer;color:#fff}
+#game{height:100dvh;min-height:360px;position:relative;overflow:hidden;background:linear-gradient(#7db9ef,#f4b5c5)}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.glass{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(36,113,193,.42) 45%,rgba(10,35,78,.78));border:1px solid var(--edge);box-shadow:inset 0 1px 1px #fff8,0 7px 22px #071c4770;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.top{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
+.profile{display:flex;align-items:center;gap:10px;padding:7px 15px 7px 8px;border-radius:22px;min-width:180px;pointer-events:auto}
+.face{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:34px;background:linear-gradient(145deg,#ffe3a2,#ff9c9f);border:2px solid #fff9;box-shadow:0 3px 12px #09285b80}
+.pname{font-size:14px;font-weight:900}.sub{font-size:10px;color:#d7eeff}.xp{height:7px;background:#102b58;border-radius:10px;margin-top:4px;overflow:hidden}.xp i{display:block;width:42%;height:100%;background:linear-gradient(90deg,#64f1b1,#d6ff82);border-radius:10px}
+.stats{display:flex;gap:7px;pointer-events:auto;align-items:center}.stat{border-radius:22px;padding:7px 12px;font-size:12px;font-weight:900;white-space:nowrap}.round{width:46px;height:46px;border-radius:17px;font-size:21px;display:grid;place-items:center;padding:0}
+.brand{position:absolute;top:83px;left:50%;transform:translateX(-50%);padding:5px 18px;border-radius:30px;font-weight:900;font-size:14px;white-space:nowrap;letter-spacing:.2px}
+.actions{position:absolute;right:14px;top:50%;transform:translateY(-40%);display:flex;flex-direction:column;gap:12px}
+.action{width:54px;height:54px;border-radius:19px;font-size:25px;display:grid;place-items:center;position:relative;transition:.18s}
+.action:active,.round:active{transform:scale(.92)}.action small{position:absolute;right:62px;background:#132d5cdd;border:1px solid #ffffff55;border-radius:10px;padding:4px 9px;font-size:10px;white-space:nowrap;opacity:0;pointer-events:none}.action:focus small,.action:hover small{opacity:1}
+.chat{position:absolute;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(370px,calc(100% - 92px));border-radius:22px;overflow:hidden}
+.log{height:65px;overflow:auto;padding:7px 12px;font-size:10px;line-height:1.7;text-shadow:0 1px 4px #001}.log b{color:#ffe08a}.entry{display:flex;gap:6px;padding:6px;background:#071e48a8;border-top:1px solid #ffffff30}.entry input{flex:1;min-width:0;border:0;outline:0;color:#fff;background:transparent;padding:5px 8px;font-size:11px}.entry input::placeholder{color:#d2eaff}.send{width:38px;height:38px;border:0;border-radius:13px;background:linear-gradient(145deg,#83e2ff,#248be7);font-size:18px;box-shadow:inset 0 1px #fff9}
+.controls{position:absolute;left:15px;bottom:145px;display:grid;grid-template-columns:42px 42px 42px;grid-template-rows:42px 42px;gap:3px;direction:ltr}
+.controls button{border-radius:14px;font-size:18px}.controls button:nth-child(1){grid-column:2}.controls button:nth-child(2){grid-column:1;grid-row:2}.controls button:nth-child(3){grid-column:2;grid-row:2}.controls button:nth-child(4){grid-column:3;grid-row:2}
+.toast{position:absolute;top:145px;left:50%;transform:translateX(-50%);padding:8px 17px;border-radius:22px;font-size:11px;font-weight:800;opacity:0;transition:.2s;pointer-events:none}.toast.show{opacity:1}
+.modal{position:absolute;inset:0;display:none;place-items:center;padding:18px;background:#071a3ac9;z-index:10}.modal.show{display:grid}.dialog{width:min(390px,100%);padding:20px;border-radius:24px;text-align:center}.dialog h2{margin:0 0 8px;font-size:20px}.dialog p{font-size:12px;line-height:1.9;color:#e0efff}.dialog input{width:100%;padding:11px;border:1px solid #ffffff55;border-radius:13px;background:#092754;color:#fff;margin:8px 0}.primary{border:1px solid #d9f5ff;background:linear-gradient(145deg,#7ce4ff,#237ddc);border-radius:14px;padding:10px 18px;font-weight:900;color:#fff}
+#mini{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:11px;color:#fff;text-shadow:0 2px 4px #174}.hint{position:absolute;right:14px;bottom:18px;font-size:10px;color:#fff;text-shadow:0 2px 4px #123;opacity:.85}
+@media(max-width:620px){.top{left:8px;right:8px;top:max(7px,env(safe-area-inset-top))}.profile{min-width:0;padding:5px 10px 5px 5px;gap:6px}.face{width:43px;height:43px;font-size:28px;border-radius:15px}.pname{font-size:12px}.sub{font-size:9px}.stats{gap:4px}.stat{padding:6px 8px;font-size:10px}.round{width:37px;height:37px;border-radius:14px;font-size:17px}.brand{top:68px;font-size:12px}.actions{right:8px;gap:8px}.action{width:45px;height:45px;border-radius:16px;font-size:21px}.chat{left:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 68px)}.log{height:48px}.controls{left:8px;bottom:116px;grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px}.controls button{border-radius:12px}.hint{display:none}}
+@media(max-width:390px){.stats .stat:nth-child(2){display:none}.profile{max-width:155px}.pname{max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 </style></head>
-<body><div id="app">
-<header><div class="brand">حارتنا <span>✦</span></div><div class="topstats"><span class="pill">🌤️ نهار جميل</span><span class="pill gold">🪙 <b id="coins">180</b></span><span class="pill">⭐ المستوى <b id="level">1</b></span><button class="pill" id="helpBtn">؟ مساعدة</button></div></header>
-<main>
-<div id="worldWrap"><div id="runtimeError" style="display:none;position:absolute;z-index:30;top:48px;left:10px;right:10px;background:#6b2630;color:#fff;padding:10px;border-radius:10px;font:12px Cairo,sans-serif;text-align:center"></div><canvas id="world"></canvas><div class="zone-title" id="zoneTitle">🏛️ ساحة البلد</div><div class="hud"><span id="locationHud">📍 ساحة البلد</span><span>🌍 عالم حارتنا</span></div>
-<div class="chat"><div class="chat-log" id="chatLog"><div class="chat-line"><b>حارتنا:</b> أهلاً بيك! المكان مكانك 💛</div></div><form class="chat-form" id="chatForm"><input id="chatInput" maxlength="100" placeholder="اكتب رسالة..."><button>إرسال</button></form></div></div>
-<aside class="sidebar">
-<div class="profile"><div class="avatar" id="avatar">🧑🏻</div><div><strong id="playerName">زائر جديد</strong><small id="playerLevel">مواطن جديد · المستوى 1</small></div></div>
-<div class="panel"><h3>🎮 الحركة</h3><div class="controls"><button data-move="up">▲</button><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div><p style="text-align:center;margin-top:5px">الأسهم أو WASD</p></div>
-<div class="panel"><h3>✨ تفاعلات</h3><div class="grid2"><button class="smallbtn" id="wave">👋 تلويح</button><button class="smallbtn" id="dance">💃 رقص</button><button class="smallbtn" id="sit">🪑 جلوس</button><button class="smallbtn" id="hello">💬 سلام</button></div></div>
-<div class="panel"><h3>🧭 استكشف المدينة</h3><div class="grid2"><button class="smallbtn" data-zone="square">🏛️ الساحة</button><button class="smallbtn" data-zone="cafe">☕ الكافيه</button><button class="smallbtn" data-zone="park">🌳 الحديقة</button><button class="smallbtn" data-zone="home">🏠 بيتي</button></div></div>
-<div class="panel"><h3>📋 مهام اليوم</h3><div class="task"><span>سلّم على أهل الحارة</span><button id="taskHello">+20 🪙</button></div><div class="task"><span>زور الكافيه</span><button id="taskCafe">+25 🪙</button></div></div>
-<div class="panel"><h3>🎒 أدواتك</h3><div class="grid2"><button class="smallbtn" id="wardrobe">👕 الملابس</button><button class="smallbtn" id="shop">🛍️ المتجر</button><button class="smallbtn" id="furniture">🪑 أثاث البيت</button><button class="smallbtn" id="emotes">✨ الحركات</button></div></div>
-</aside>
-<div class="modal" id="welcome"><div class="dialog"><h2>أهلاً بيك في حارتنا! 💛</h2><p>عالم اجتماعي صغير، ليك فيه شخصية وبيت وأصحاب ومغامرات. اختار اسمك وابدأ أول يوم ليك في الحارة.</p><input id="nameInput" maxlength="18" placeholder="اسم شخصيتك"><button id="startBtn">يلا نبدأ!</button></div></div>
-<div class="modal" id="help"><div class="dialog"><h2>دليل حارتنا 🗺️</h2><p>تحرك بالأسهم أو WASD، واستكشف الساحة والكافيه والحديقة وبيتك. من الملابس غيّر شكل شخصيتك، ومن المتجر اشترِ إكسسوارات، واجمع العملات من المهام. الشات في النسخة دي محلي وتجريبي، مش متصل بلاعبين حقيقيين لسه.</p><button id="closeHelp">تمام</button></div></div>
-<div class="modal" id="wardrobeModal"><div class="dialog"><h2>👕 خزانة الملابس</h2><p>اختار الشكل اللي يعجبك.</p><div class="option-row" id="skinChoices"></div><button id="closeWardrobe">حفظ المظهر</button></div></div>
-<div class="modal" id="shopModal"><div class="dialog"><h2>🛍️ متجر الحارة</h2><p>اشتري إضافات لشخصيتك بالعملات اللي جمعتها.</p><div class="itemgrid" id="shopItems"></div><button class="secondary" id="closeShop">إغلاق</button></div></div>
-<div class="modal" id="homeModal"><div class="dialog"><h2>🏠 بيتك الصغير</h2><p id="homeText">ده بيتك! تقدر تزوره وتضيف له أثاث من قائمة الأثاث.</p><div class="itemgrid" id="furnitureItems"></div><button id="closeHome">رجوع للحارة</button></div></div>
-<div class="modal" id="toastModal"></div><div class="toast" id="toast"></div>
-</main></div>
+<body><div id="game">
+<canvas id="world"></canvas>
+<div class="top">
+ <div class="profile glass"><div class="face" id="face">🧑🏻‍🦱</div><div><div class="pname" id="playerName">زائر حارتنا</div><div class="sub">المستوى <b id="level">1</b> · مواطن جديد</div><div class="xp"><i></i></div></div></div>
+ <div class="stats"><div class="stat glass">🪙 <b id="coins">180</b></div><div class="stat glass">💎 25</div><button class="round glass" id="gift" aria-label="هدية">🎁</button><button class="round glass" id="settings" aria-label="الإعدادات">⚙️</button></div>
+</div>
+<div class="brand glass">✨ حــارتــنــا · عالمك وأصحابك ✨</div>
+<div class="actions">
+ <button class="action glass" data-panel="map">🗺️<small>خريطة الحارة</small></button>
+ <button class="action glass" data-panel="friends">👥<small>الأصدقاء</small></button>
+ <button class="action glass" data-panel="shop">🛍️<small>المتجر</small></button>
+ <button class="action glass" data-panel="emotes">💃<small>الحركات</small></button>
+</div>
+<div class="controls">
+ <button class="glass" data-dir="up">▲</button><button class="glass" data-dir="left">◀</button><button class="glass" data-dir="down">▼</button><button class="glass" data-dir="right">▶</button>
+</div>
+<div class="chat glass"><div class="log" id="log"><div><b>حارتنا:</b> نورت الساحة! اتحرك واستكشف المكان 👋</div></div><form class="entry" id="chatForm"><input id="chatInput" maxlength="100" placeholder="اكتب رسالتك هنا..."><button class="send">➤</button></form></div>
+<div class="hint">استخدم الأسهم أو اسحب على الأرض للتحرك</div><div class="toast glass" id="toast"></div>
+<div class="modal" id="modal"><div class="dialog glass"><h2 id="modalTitle">أهلاً بيك في حارتنا</h2><p id="modalText">اختار اسم شخصيتك وابدأ مغامرتك.</p><input id="nameInput" maxlength="18" placeholder="اسم شخصيتك"><div id="modalExtra"></div><button class="primary" id="modalOk">يلا بينا!</button></div></div>
+</div>
 <script>
-const canvas=document.getElementById('world'),ctx=canvas.getContext('2d');
-window.addEventListener('error',function(e){const box=document.getElementById('runtimeError');if(box){box.style.display='block';box.textContent='حصل خطأ أثناء تشغيل اللعبة: '+(e.message||'خطأ غير معروف')+' — جرّب فتح الصفحة في Safari.'}});let W=900,H=600,dpr=1,scale=1,offX=0,offY=0;
-// Safari/WebView compatibility: provide roundRect where it is unavailable.
-if(ctx && !ctx.roundRect){ctx.roundRect=function(x,y,w,h,r){r=Math.min(r,w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath();};}
-const defaultState={name:'زائر جديد',coins:180,level:1,skin:0,zone:'square',owned:[],furniture:[],done:[]};
-let state={...defaultState};try{const saved=JSON.parse(localStorage.getItem('7aretna_save')||'null');if(saved)state={...state,...saved}}catch(e){}
-const skins=['🧑🏻','👩🏻','🧑🏽','🧔🏻','👩🏽','🧑🏿','🧑🏼‍🦱','👩🏾‍🦱'];
-const player={x:450,y:390,action:'idle',until:0};let started=false;
-const zoneNames={square:'🏛️ ساحة البلد',cafe:'☕ كافيه القمر',park:'🌳 الحديقة الخضراء',home:'🏠 بيتك'};
-const shopItems=[{id:'cap',name:'كاب أنيق',emoji:'🧢',price:45},{id:'glasses',name:'نظارة شمس',emoji:'🕶️',price:60},{id:'flower',name:'وردة',emoji:'🌹',price:30},{id:'bag',name:'شنطة صغيرة',emoji:'🎒',price:75}];
-const furnitureItems=[{id:'sofa',name:'كنبة مريحة',emoji:'🛋️',price:55},{id:'plant',name:'نبتة زينة',emoji:'🪴',price:35},{id:'lamp',name:'مصباح دافئ',emoji:'🛋️',price:45},{id:'painting',name:'لوحة فنية',emoji:'🖼️',price:50}];
-function save(){try{localStorage.setItem('7aretna_save',JSON.stringify(state))}catch(e){/* التشغيل يستمر حتى لو منع المتصفح التخزين */}document.getElementById('coins').textContent=state.coins;document.getElementById('level').textContent=state.level;document.getElementById('playerName').textContent=state.name;document.getElementById('playerLevel').textContent='مواطن الحارة · المستوى '+state.level;document.getElementById('avatar').textContent=skins[state.skin];}
-let animationStarted=false;
-function resize(){const r=canvas.getBoundingClientRect();const w=Math.max(320,r.width||canvas.parentElement.clientWidth||320);const h=Math.max(240,r.height||canvas.parentElement.clientHeight||240);dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);W=w;H=h;scale=Math.min(W/900,H/600);offX=(W-900*scale)/2;offY=(H-600*scale)/2;if(ctx){ctx.setTransform(dpr,0,0,dpr,0,0);if(!animationStarted){animationStarted=true;requestAnimationFrame(draw)}else{drawFrame()}}}
-function rounded(x,y,w,h,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
-function poly(points,color){ctx.fillStyle=color;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fill()}
-function tree(x,y,s=1){ctx.fillStyle='#76553b';ctx.fillRect(x-5*s,y,10*s,30*s);['#347b59','#438d63','#286b50'].forEach((c,i)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x+(i-1)*12*s,y-7*s,17*s,0,Math.PI*2);ctx.fill()})}
-function building(x,y,w,h,color,label,emoji){rounded(x-w/2,y-h,w,h,8,color);poly([[x-w/2-8,y-h],[x,y-h-24],[x+w/2+8,y-h]],'#795148');for(let i=0;i<3;i++)rounded(x-w/2+14+i*34,y-h+24,19,25,4,'#b7d8d9');rounded(x-16,y-40,32,40,5,'#513f39');ctx.fillStyle='#fff4d4';ctx.font='bold 12px Cairo';ctx.textAlign='center';ctx.fillText(emoji+' '+label,x,y-h-32)}
-function drawWorld(){ctx.fillStyle='#9bcfd7';ctx.fillRect(0,0,900,600);
-let sky=ctx.createLinearGradient(0,0,0,600);sky.addColorStop(0,'#9bd0d7');sky.addColorStop(1,'#e9dcb8');ctx.fillStyle=sky;ctx.fillRect(0,0,900,600);
-if(state.zone==='square'){
-poly([[0,230],[140,150],[260,220],[400,130],[560,220],[730,145],[900,220],[900,600],[0,600]],'#84b6a0');poly([[0,285],[900,285],[900,600],[0,600]],'#d7c49b');
-for(let y=300;y<600;y+=38){ctx.strokeStyle='#c4af83';ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(900,y);ctx.stroke()}
-for(let x=0;x<900;x+=55){ctx.strokeStyle='#cbb88f';ctx.beginPath();ctx.moveTo(x,285);ctx.lineTo(x-90,600);ctx.stroke()}
-building(170,320,160,150,'#e5b985','مخبز الحارة','🥖');building(700,320,170,155,'#d8a68c','كافيه القمر','☕');building(450,260,135,105,'#e6d8b3','البلدية','🏛️');tree(45,365,1.2);tree(850,375,1.1);tree(320,300,.8);tree(580,300,.8);rounded(365,405,170,60,12,'#b58b57');rounded(375,414,150,42,9,'#e5cf9f');ctx.fillStyle='#76583a';ctx.font='bold 14px Cairo';ctx.textAlign='center';ctx.fillText('ساحة الأصدقاء',450,440);
-}else if(state.zone==='cafe'){
-poly([[0,350],[900,350],[900,600],[0,600]],'#bd9d79');building(450,320,430,220,'#d8a68c','كافيه القمر','☕');rounded(230,380,440,220,12,'#8d6048');for(let x of [300,450,600]){rounded(x-40,440,80,14,6,'#6e4434');rounded(x-7,400,14,45,5,'#6e4434');ctx.fillStyle='#fff0d1';ctx.font='28px serif';ctx.fillText('☕',x,390)}tree(100,390,1.2);tree(800,390,1.2);
-}else if(state.zone==='park'){
-poly([[0,300],[900,300],[900,600],[0,600]],'#79ad78');for(let i=0;i<18;i++){let x=40+(i*137)%830,y=315+(i*71)%240;tree(x,y,.9+(i%3)*.15)}rounded(310,430,280,85,35,'#c8b88d');ctx.fillStyle='#416d4c';ctx.font='bold 18px Cairo';ctx.textAlign='center';ctx.fillText('الحديقة الخضراء',450,475);rounded(80,480,130,18,8,'#8a6244');rounded(690,480,130,18,8,'#8a6244');
-}else{
-poly([[0,400],[900,400],[900,600],[0,600]],'#b8a48b');building(450,400,460,280,'#e4c59a','بيت '+state.name,'🏠');rounded(290,425,320,175,12,'#b88b63');rounded(315,450,110,80,8,'#d8b68c');rounded(475,450,110,80,8,'#d8b68c');ctx.fillStyle='#fff0d1';ctx.font='bold 13px Cairo';ctx.textAlign='center';ctx.fillText('أهلاً بيك في بيتك',450,570);
-state.furniture.forEach((id,i)=>{let f=furnitureItems.find(x=>x.id===id);if(f){ctx.font='30px serif';ctx.fillText(f.emoji,340+(i%4)*70,525+Math.floor(i/4)*35)}});
-}
-}
-function drawFrame(){if(!W||!H||!ctx)return;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.translate(offX,offY);ctx.scale(scale,scale);drawWorld();
-ctx.fillStyle='#0003';ctx.beginPath();ctx.ellipse(player.x,player.y+17,17,6,0,0,Math.PI*2);ctx.fill();ctx.font='30px serif';ctx.textAlign='center';ctx.fillText(skins[state.skin],player.x,player.y+8);
-if(state.owned.includes('cap')){ctx.font='17px serif';ctx.fillText('🧢',player.x,player.y-12)}if(state.owned.includes('glasses')){ctx.font='12px serif';ctx.fillText('🕶️',player.x,player.y-2)}
-ctx.fillStyle='#172b3d';ctx.font='bold 12px Cairo';ctx.fillText(state.name,player.x,player.y-27);
-if(player.action!=='idle'&&Date.now()<player.until){ctx.font='22px serif';ctx.fillText(({wave:'👋',dance:'🎵',sit:'💤',hello:'💛'})[player.action],player.x+22,player.y-35)}else player.action='idle';}
-function draw(){drawFrame();requestAnimationFrame(draw)}
-function move(dx,dy){player.x=Math.max(28,Math.min(872,player.x+dx*17));player.y=Math.max(150,Math.min(565,player.y+dy*17))}
-const keys={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0],w:[0,-1],s:[0,1],a:[-1,0],d:[1,0]};
-window.addEventListener('keydown',e=>{if(keys[e.key]&&!document.querySelector('.modal.show')){e.preventDefault();move(...keys[e.key])}});
-document.querySelectorAll('[data-move]').forEach(b=>{let m={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]}[b.dataset.move];b.addEventListener('pointerdown',e=>{e.preventDefault();move(...m)})});
-function toast(t){let el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
-function action(a,msg){player.action=a;player.until=Date.now()+1800;toast(msg)}
-function addChat(name,msg){let el=document.createElement('div');el.className='chat-line';let b=document.createElement('b');b.textContent=name+': ';el.append(b,document.createTextNode(msg));let log=document.getElementById('chatLog');log.append(el);log.scrollTop=log.scrollHeight}
-function showModal(id){document.getElementById(id).classList.add('show')}function hideModal(id){document.getElementById(id).classList.remove('show')}
-function setZone(z){state.zone=z;document.getElementById('zoneTitle').textContent=zoneNames[z];document.getElementById('locationHud').textContent='📍 '+zoneNames[z].replace(/[^\u0600-\u06FF ]/g,'').trim();player.x=450;player.y=z==='home'?470:390;save();toast('وصلت إلى '+zoneNames[z])}
-document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{let z=b.dataset.zone;setZone(z);if(z==='home')showHome()});
-document.getElementById('wave').onclick=()=>action('wave','👋 أهلًا بأهل الحارة!');document.getElementById('dance').onclick=()=>action('dance','💃 يلا نرقص!');document.getElementById('sit').onclick=()=>action('sit','استراحة صغيرة ☕');document.getElementById('hello').onclick=()=>{action('hello','💛 بعتّ سلام لكل الحارة');addChat(state.name,'سلام يا أحلى ناس!')};
-document.getElementById('chatForm').onsubmit=e=>{e.preventDefault();let i=document.getElementById('chatInput'),v=i.value.trim();if(v){addChat(state.name,v);i.value=''}};
-function reward(task,amount,msg){if(state.done.includes(task)){toast('المهمة دي خلصتها قبل كده!');return}state.done.push(task);state.coins+=amount;state.level=Math.floor(state.done.length/2)+1;save();toast(msg+' +'+amount+' 🪙');}
-document.getElementById('taskHello').onclick=()=>{reward('hello',20,'أحسنت! سلّمت على أهل الحارة');action('wave','أهلًا!')};
-document.getElementById('taskCafe').onclick=()=>{if(state.zone!=='cafe'){setZone('cafe');toast('وصلت الكافيه! اضغط المهمة مرة تانية لاستلام المكافأة')}else reward('cafe',25,'زيارة موفقة للكافيه')};
-function renderSkins(){let el=document.getElementById('skinChoices');el.innerHTML='';skins.forEach((s,i)=>{let b=document.createElement('button');b.className='choice'+(state.skin===i?' selected':'');b.textContent=s;b.style.fontSize='24px';b.onclick=()=>{state.skin=i;save();renderSkins()};el.append(b)})}
-document.getElementById('wardrobe').onclick=()=>{renderSkins();showModal('wardrobeModal')};document.getElementById('closeWardrobe').onclick=()=>hideModal('wardrobeModal');
-function renderShop(){let el=document.getElementById('shopItems');el.innerHTML='';shopItems.forEach(it=>{let owned=state.owned.includes(it.id);let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="emoji">${it.emoji}</div><strong>${it.name}</strong><small>${owned?'تم الشراء':'السعر: '+it.price+' 🪙'}</small>`;let b=document.createElement('button');b.textContent=owned?'في خزانتك':'شراء';b.disabled=owned;b.onclick=()=>{if(state.coins<it.price){toast('عملاتك مش كفاية');return}state.coins-=it.price;state.owned.push(it.id);save();renderShop();toast('مبروك! اشتريت '+it.name)};d.append(b);el.append(d)})}
-document.getElementById('shop').onclick=()=>{renderShop();showModal('shopModal')};document.getElementById('closeShop').onclick=()=>hideModal('shopModal');
-function showHome(){let el=document.getElementById('furnitureItems');el.innerHTML='';furnitureItems.forEach(it=>{let owned=state.furniture.includes(it.id);let d=document.createElement('div');d.className='item';d.innerHTML=`<div class="emoji">${it.emoji}</div><strong>${it.name}</strong><small>${owned?'موجود في بيتك':it.price+' 🪙'}</small>`;let b=document.createElement('button');b.textContent=owned?'تمت الإضافة':'شراء وإضافة';b.disabled=owned;b.onclick=()=>{if(state.coins<it.price){toast('عملاتك مش كفاية');return}state.coins-=it.price;state.furniture.push(it.id);save();showHome();toast('بيتك بقى أجمل!')};d.append(b);el.append(d)});document.getElementById('homeText').textContent='أهلاً بيك يا '+state.name+'! الأثاث اللي تشتريه هيظهر هنا في بيتك.';showModal('homeModal')}
-document.getElementById('furniture').onclick=()=>{setZone('home');showHome()};document.getElementById('closeHome').onclick=()=>{hideModal('homeModal');setZone('square')};
-document.getElementById('emotes').onclick=()=>toast('جرّب أزرار التفاعلات: تلويح ورقص وجلوس!');
-document.getElementById('helpBtn').onclick=()=>showModal('help');document.getElementById('closeHelp').onclick=()=>hideModal('help');
-document.getElementById('startBtn').onclick=()=>{state.name=document.getElementById('nameInput').value.trim()||'زائر جديد';save();hideModal('welcome');addChat('حارتنا','نورت الحارة يا '+state.name+'!');started=true};
-try{save()}catch(e){};resize();window.addEventListener('resize',resize);window.addEventListener('orientationchange',()=>setTimeout(resize,250));if(window.ResizeObserver){new ResizeObserver(resize).observe(document.getElementById('worldWrap'))}if(!(()=>{try{return localStorage.getItem('7aretna_welcomed')}catch(e){return '1'}})()){showModal('welcome');try{localStorage.setItem('7aretna_welcomed','1')}catch(e){}}else{document.getElementById('nameInput').value=state.name}
+(function(){
+const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),game=document.getElementById('game');
+let W=900,H=600,dpr=1,player={x:450,y:390,dir:0,step:0,emote:'',until:0},zone='square',coins=180,level=1,name='زائر حارتنا',started=false;
+const zones={square:'ساحة الأصدقاء',cafe:'كافيه حارتنا',park:'حديقة الياسمين',market:'سوق الحارة',home:'بيتك الجميل'};
+try{const s=JSON.parse(localStorage.getItem('haretna_v2')||'{}');name=s.name||name;coins=s.coins||coins;level=s.level||1;zone=s.zone||zone}catch(e){}
+function save(){try{localStorage.setItem('haretna_v2',JSON.stringify({name:name,coins:coins,level:level,zone:zone}))}catch(e){}document.getElementById('coins').textContent=coins;document.getElementById('level').textContent=level;document.getElementById('playerName').textContent=name}
+function resize(){const r=game.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
+function iso(x,y,z){return [W/2+(x-y)*.78,H*.50+(x+y)*.34-z]}
+function polygon(points,color,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=iso(p[0],p[1],p[2]||0);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
+function tile(x,y,c){polygon([[x,y,0],[x+70,y,0],[x+70,y+70,0],[x,y+70,0]],c,'#ffffff22')}
+function ellipse(x,y,rx,ry,c){const p=iso(x,y,2);ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(p[0],p[1],rx,ry,0,0,Math.PI*2);ctx.fill()}
+function tree(x,y){const p=iso(x,y,0);ctx.fillStyle='#80523c';ctx.fillRect(p[0]-5,p[1]-35,10,38);for(let i=0;i<4;i++){ctx.fillStyle=['#168b67','#20a878','#39bd83','#087b60'][i];ctx.beginPath();ctx.arc(p[0]+(i%2?9:-9),p[1]-48-(i%2)*7,19,0,7);ctx.fill()}ctx.fillStyle='#ffffff30';ctx.beginPath();ctx.arc(p[0]-7,p[1]-57,6,0,7);ctx.fill()}
+function building(x,y,w,h,front,side,label,sign){const a=iso(x,y,0),b=iso(x+w,y,0),c=iso(x+w,y,h),d=iso(x,y,h),e=iso(x+w+34,y-28,h+4),f=iso(x+34,y-28,h+4);
+polygon([[x,y,0],[x+w,y,0],[x+w,y,h],[x,y,h]],front);polygon([[x+w,y,0],[x+w+34,y-28,0],[x+w+34,y-28,h],[x+w,y,h]],side);polygon([[x,y,h],[x+w,y,h],[x+w+34,y-28,h],[x+34,y-28,h]],'#ffe0ad');
+ctx.fillStyle='#fff0b7';ctx.fillRect(a[0]+18,a[1]-h+40,24,30);ctx.fillRect(a[0]+w*.58,a[1]-h+40,24,30);ctx.fillStyle='#724b43';ctx.fillRect(a[0]+w*.39,a[1]-52,30,52);
+const sp=iso(x+w/2,y,h+22);ctx.fillStyle='#633a3e';ctx.beginPath();ctx.roundRect(sp[0]-w*.46,sp[1]-14,w*.92,29,8);ctx.fill();ctx.strokeStyle='#ffdf9a';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#fff4da';ctx.font='bold 15px Cairo';ctx.textAlign='center';ctx.fillText(sign+' '+label,sp[0],sp[1]+5)}
+function lamp(x,y){const p=iso(x,y,0);ctx.strokeStyle='#304b70';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(p[0],p[1]-54);ctx.stroke();ctx.fillStyle='#fff4b1';ctx.shadowColor='#ffe69a';ctx.shadowBlur=17;ctx.beginPath();ctx.arc(p[0],p[1]-58,8,0,7);ctx.fill();ctx.shadowBlur=0}
+function fountain(x,y){const p=iso(x,y,0);ctx.fillStyle='#c7a6df';ctx.beginPath();ctx.ellipse(p[0],p[1],86,37,0,0,7);ctx.fill();ctx.fillStyle='#54d9fa';ctx.beginPath();ctx.ellipse(p[0],p[1]-5,72,29,0,0,7);ctx.fill();ctx.fillStyle='#e6d4ff';ctx.beginPath();ctx.ellipse(p[0],p[1]-13,30,13,0,0,7);ctx.fill();ctx.fillStyle='#66eaff';ctx.fillRect(p[0]-5,p[1]-52,10,40);ctx.beginPath();ctx.arc(p[0],p[1]-57,9,0,7);ctx.fill();ctx.strokeStyle='#a8f4ff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(p[0],p[1]-50);ctx.quadraticCurveTo(p[0]-24,p[1]-80,p[0]-32,p[1]-39);ctx.moveTo(p[0],p[1]-50);ctx.quadraticCurveTo(p[0]+24,p[1]-80,p[0]+32,p[1]-39);ctx.stroke()}
+function avatar(x,y,emoji,label,me){const p=iso(x,y,0);ctx.fillStyle='#14234b55';ctx.beginPath();ctx.ellipse(p[0],p[1]+2,15,7,0,0,7);ctx.fill();ctx.fillStyle=me?'#263c72':'#fff';ctx.beginPath();ctx.roundRect(p[0]-11,p[1]-37,22,27,8);ctx.fill();ctx.fillStyle=me?'#42c4ff':['#f47caa','#e9ad5c','#8c9df7','#53c69a'][Math.floor((x+y)%4)];ctx.beginPath();ctx.roundRect(p[0]-10,p[1]-31,20,20,6);ctx.fill();ctx.font='28px serif';ctx.textAlign='center';ctx.fillText(emoji,p[0],p[1]-35);if(me){ctx.fillStyle='#fff';ctx.beginPath();ctx.moveTo(p[0],p[1]-65);ctx.lineTo(p[0]-7,p[1]-75);ctx.lineTo(p[0]+7,p[1]-75);ctx.fill()}ctx.font='bold 10px Cairo';ctx.fillStyle='#fff';ctx.shadowColor='#17345e';ctx.shadowBlur=4;ctx.fillText(label,p[0],p[1]-66);ctx.shadowBlur=0}
+function draw(){ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#5da5df');sky.addColorStop(.52,'#f5b9c6');sky.addColorStop(1,'#f6d5a4');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#316e83';ctx.beginPath();ctx.moveTo(0,H*.42);ctx.lineTo(W,H*.35);ctx.lineTo(W,H*.52);ctx.lineTo(0,H*.6);ctx.fill();
+for(let y=0;y<8;y++)for(let x=0;x<12;x++){let col=((x+y)%2)?'#e9c9ae':'#f3d9c1';tile(x*70-385,y*70-210,col)}
+if(zone==='square'||zone==='market'){
+building(-300,-200,190,145,'#f5a58c','#c66f72','متجر الأزياء','👗');building(110,-210,190,150,'#f5c27d','#d88c62','كافيه حارتنا','☕');building(-90,-320,160,120,'#9dc9e9','#6189bd','منزل الأحلام','🏠');fountain(15,40);
+}else if(zone==='cafe'){building(-220,-250,430,190,'#f6b28c','#d47d75','كافيه حارتنا','☕');for(let i=0;i<3;i++){const p=iso(-100+i*100,15,0);ctx.fillStyle='#8b5747';ctx.beginPath();ctx.ellipse(p[0],p[1],28,12,0,0,7);ctx.fill();ctx.fillStyle='#ffe0a5';ctx.fillRect(p[0]-3,p[1]-22,6,22)}}
+else if(zone==='park'){for(let i=0;i<17;i++)tree(-340+(i*83)%680,-220+Math.floor(i/5)*120);fountain(0,30)}
+else{building(-230,-240,440,260,'#f2c99d','#c88a75','بيت '+name,'🏡');}
+if(zone==='square'||zone==='market'){for(let i=0;i<9;i++)tree(-390+i*95,-170);for(let i=0;i<5;i++)lamp(-280+i*140,160)}
+if(zone==='square'){const p=iso(-80,100,0);ctx.fillStyle='#8d654b';ctx.fillRect(p[0]-38,p[1]-8,76,9);ctx.fillRect(p[0]-30,p[1]-25,6,25);ctx.fillRect(p[0]+24,p[1]-25,6,25)}
+const crowd=[[-170,75,'👩🏻‍🦰','ليلى'],[160,115,'🧑🏽','آدم'],[-260,10,'👨🏻','عمر'],[240,-45,'👩🏽‍🦱','نور'],[40,-130,'🧑🏼‍🦱','كريم']];crowd.forEach(a=>avatar(a[0],a[1],a[2],a[3],false));
+avatar(player.x,player.y,'🧑🏻‍🦱',name,true);
+if(player.emote&&Date.now()<player.until){const p=iso(player.x,player.y,0);ctx.font='25px serif';ctx.fillText(player.emote,p[0]+24,p[1]-75)}else player.emote='';
+requestAnimationFrame(draw)}
+function move(dx,dy){player.x=Math.max(-330,Math.min(330,player.x+dx*18));player.y=Math.max(-180,Math.min(260,player.y+dy*18));player.step++}
+const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};document.querySelectorAll('[data-dir]').forEach(b=>{const m=directions[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();move(m[0],m[1])})});
+window.addEventListener('keydown',e=>{const k={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(k&&!document.getElementById('modal').classList.contains('show')){e.preventDefault();move(...directions[k])}});
+let touch=null;canvas.addEventListener('pointerdown',e=>{touch={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;if(Math.hypot(dx,dy)>12){const n=Math.max(Math.abs(dx),Math.abs(dy));move(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0)}touch=null});
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),1900)}
+function say(msg){const line=document.createElement('div'),b=document.createElement('b');b.textContent=name+': ';line.append(b,document.createTextNode(msg));const log=document.getElementById('log');log.append(line);log.scrollTop=log.scrollHeight}
+document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('chatInput'),v=i.value.trim();if(v){say(v);i.value=''}});
+function open(title,text,showInput,ok){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;document.getElementById('nameInput').style.display=showInput?'block':'none';document.getElementById('modalOk').textContent=ok||'تمام';document.getElementById('modal').classList.add('show')}
+document.getElementById('modalOk').onclick=()=>{if(!started){name=document.getElementById('nameInput').value.trim()||'زائر حارتنا';started=true;save();document.getElementById('face').textContent='🧑🏻‍🦱';say('أهلاً يا جماعة! أنا وصلت الحارة ❤️')}document.getElementById('modal').classList.remove('show')};
+document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const p=b.dataset.panel;if(p==='map'){open('خريطة حارتنا','اختار المكان اللي تحب تزوره: الساحة · الكافيه · الحديقة · السوق · بيتك',false);document.getElementById('modalText').textContent='اضغط موافق للتنقل بين الأماكن من قائمة الخريطة التالية.';document.getElementById('modalExtra').innerHTML='';['square','cafe','park','market','home'].forEach(z=>{const x=document.createElement('button');x.className='primary';x.style.margin='4px';x.textContent=zones[z];x.onclick=()=>{zone=z;player.x=0;player.y=80;save();document.getElementById('modal').classList.remove('show');toast('وصلت '+zones[z])};document.getElementById('modalExtra').append(x)});document.getElementById('modalOk').style.display='none'}else if(p==='friends')open('أهل الحارة','هتقابل هنا أصحابك الحقيقيين لما نضيف نظام اللعب الجماعي أونلاين. الشخصيات الظاهرة الآن شخصيات تجريبية.',false);else if(p==='shop')open('متجر حارتنا','المتجر قيد التجهيز! قريباً ملابس وإكسسوارات وأثاث تقدر تشتريه بعملاتك.',false);else open('الحركات','👋 تلويح   💃 رقص   🪑 جلوس   💛 سلام',false) ;});
+document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal'){document.getElementById('modal').classList.remove('show');document.getElementById('modalOk').style.display='inline-block'}});
+document.getElementById('gift').onclick=()=>{coins+=15;save();toast('هدية ترحيب! +15 عملة 🪙')};
+document.getElementById('settings').onclick=()=>open('إعدادات حارتنا','حافظنا على واجهة بسيطة وواضحة عشان مساحة اللعب تفضل كبيرة.',false);
+save();resize();window.addEventListener('resize',resize);if(!localStorage.getItem('haretna_v2_started')){open('أهلاً بيك في حارتنا! 💙','اختار اسم شخصيتك وابدأ جولتك في الساحة.',true,'ابدأ اللعب');try{localStorage.setItem('haretna_v2_started','1')}catch(e){}}
+draw();
+})();
 </script></body></html>
