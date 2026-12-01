@@ -8,8 +8,8 @@
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
 :root{--glass:rgba(19,43,83,.72);--edge:rgba(196,230,255,.58);--blue:#65caff;--gold:#ffd66e}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:Cairo,Arial,sans-serif;background:#172b55;color:#fff}button,input{font:inherit}button{cursor:pointer;color:#fff}
-#game{height:100dvh;min-height:360px;position:relative;overflow:hidden;background:linear-gradient(#7db9ef,#f4b5c5)}
-#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#game{height:100dvh;min-height:360px;position:relative;overflow:hidden;background:#1b294b url('https://images.stockcake.com/public/1/8/d/18d510ce-61f5-4b5a-a119-d61b238d6199_medium/miniature-town-square-stockcake.jpg') center 55%/cover no-repeat}
+#world{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;opacity:0;pointer-events:auto}
 .glass{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(36,113,193,.42) 45%,rgba(10,35,78,.78));border:1px solid var(--edge);box-shadow:inset 0 1px 1px #fff8,0 7px 22px #071c4770;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 .top{position:absolute;top:max(12px,env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;pointer-events:none}
 .profile{display:flex;align-items:center;gap:10px;padding:7px 15px 7px 8px;border-radius:22px;min-width:180px;pointer-events:auto}
@@ -29,9 +29,9 @@
 #mini{position:absolute;left:50%;top:18%;transform:translateX(-50%);font-size:11px;color:#fff;text-shadow:0 2px 4px #174}.hint{position:absolute;right:14px;bottom:18px;font-size:10px;color:#fff;text-shadow:0 2px 4px #123;opacity:.85}
 @media(max-width:620px){.top{left:8px;right:8px;top:max(7px,env(safe-area-inset-top))}.profile{min-width:0;padding:5px 10px 5px 5px;gap:6px}.face{width:43px;height:43px;font-size:28px;border-radius:15px}.pname{font-size:12px}.sub{font-size:9px}.stats{gap:4px}.stat{padding:6px 8px;font-size:10px}.round{width:37px;height:37px;border-radius:14px;font-size:17px}.brand{top:68px;font-size:12px}.actions{right:8px;gap:8px}.action{width:45px;height:45px;border-radius:16px;font-size:21px}.chat{left:8px;bottom:max(8px,env(safe-area-inset-bottom));width:calc(100% - 68px)}.log{height:48px}.controls{left:8px;bottom:116px;grid-template-columns:36px 36px 36px;grid-template-rows:36px 36px}.controls button{border-radius:12px}.hint{display:none}}
 @media(max-width:390px){.stats .stat:nth-child(2){display:none}.profile{max-width:155px}.pname{max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
-</style></head>
+ .hero{position:absolute;z-index:4;left:50%;top:62%;width:72px;height:92px;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;pointer-events:none;filter:drop-shadow(0 5px 5px #17203c99);transition:left .16s ease,top .16s ease}.hero .bubble{font-size:47px;line-height:1}.hero .tag{margin-top:2px;padding:2px 9px;border:1px solid #ffffff9c;border-radius:12px;background:#132b5bd9;font-size:10px;font-weight:900;white-space:nowrap}.hero .marker{width:8px;height:8px;border-radius:50%;background:#fff;box-shadow:0 0 12px #7deaff;margin-bottom:1px}@media(max-width:620px){.hero .bubble{font-size:42px}.hero{width:64px;height:84px}}\n</style></head>
 <body><div id="game">
-<canvas id="world"></canvas>
+<canvas id="world"></canvas><div class="hero" id="hero"><span class="marker"></span><span class="bubble">🧑🏻‍🦱</span><span class="tag" id="heroName">زائر حارتنا</span></div>
 <div class="top">
  <div class="profile glass"><div class="face" id="face">🧑🏻‍🦱</div><div><div class="pname" id="playerName">زائر حارتنا</div><div class="sub">المستوى <b id="level">1</b> · مواطن جديد</div><div class="xp"><i></i></div></div></div>
  <div class="stats"><div class="stat glass">🪙 <b id="coins">180</b></div><div class="stat glass">💎 25</div><button class="round glass" id="gift" aria-label="هدية">🎁</button><button class="round glass" id="settings" aria-label="الإعدادات">⚙️</button></div>
@@ -56,7 +56,7 @@ const canvas=document.getElementById('world'),ctx=canvas.getContext('2d'),game=d
 let W=900,H=600,dpr=1,player={x:450,y:390,dir:0,step:0,emote:'',until:0},zone='square',coins=180,level=1,name='زائر حارتنا',started=false;
 const zones={square:'ساحة الأصدقاء',cafe:'كافيه حارتنا',park:'حديقة الياسمين',market:'سوق الحارة',home:'بيتك الجميل'};
 try{const s=JSON.parse(localStorage.getItem('haretna_v2')||'{}');name=s.name||name;coins=s.coins||coins;level=s.level||1;zone=s.zone||zone}catch(e){}
-function save(){try{localStorage.setItem('haretna_v2',JSON.stringify({name:name,coins:coins,level:level,zone:zone}))}catch(e){}document.getElementById('coins').textContent=coins;document.getElementById('level').textContent=level;document.getElementById('playerName').textContent=name}
+function save(){try{localStorage.setItem('haretna_v2',JSON.stringify({name:name,coins:coins,level:level,zone:zone}))}catch(e){}document.getElementById('coins').textContent=coins;document.getElementById('level').textContent=level;document.getElementById('playerName').textContent=name;document.getElementById('heroName').textContent=name}
 function resize(){const r=game.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(W*dpr);canvas.height=Math.round(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
 function iso(x,y,z){return [W/2+(x-y)*.78,H*.50+(x+y)*.34-z]}
 function polygon(points,color,stroke){ctx.beginPath();points.forEach((p,i)=>{const q=iso(p[0],p[1],p[2]||0);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1])});ctx.closePath();ctx.fillStyle=color;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
@@ -84,7 +84,7 @@ const crowd=[[-170,75,'👩🏻‍🦰','ليلى'],[160,115,'🧑🏽','آدم'
 avatar(player.x,player.y,'🧑🏻‍🦱',name,true);
 if(player.emote&&Date.now()<player.until){const p=iso(player.x,player.y,0);ctx.font='25px serif';ctx.fillText(player.emote,p[0]+24,p[1]-75)}else player.emote='';
 requestAnimationFrame(draw)}
-function move(dx,dy){player.x=Math.max(-330,Math.min(330,player.x+dx*18));player.y=Math.max(-180,Math.min(260,player.y+dy*18));player.step++}
+function move(dx,dy){player.x=Math.max(-330,Math.min(330,player.x+dx*18));player.y=Math.max(-180,Math.min(260,player.y+dy*18));player.step++;const h=document.getElementById('hero');if(h){h.style.left=(W/2+player.x*.55)+'px';h.style.top=(H*.63+player.y*.32)+'px';h.querySelector('.bubble').style.transform=(dx<0?'scaleX(-1)':'scaleX(1)')+' translateY('+(player.step%2?-3:0)+'px)'}}
 const directions={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};document.querySelectorAll('[data-dir]').forEach(b=>{const m=directions[b.dataset.dir];b.addEventListener('pointerdown',e=>{e.preventDefault();move(m[0],m[1])})});
 window.addEventListener('keydown',e=>{const k={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'}[e.key];if(k&&!document.getElementById('modal').classList.contains('show')){e.preventDefault();move(...directions[k])}});
 let touch=null;canvas.addEventListener('pointerdown',e=>{touch={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointerup',e=>{if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;if(Math.hypot(dx,dy)>12){const n=Math.max(Math.abs(dx),Math.abs(dy));move(Math.abs(dx)>Math.abs(dy)?Math.sign(dx):0,Math.abs(dy)>=Math.abs(dx)?Math.sign(dy):0)}touch=null});
@@ -97,7 +97,7 @@ document.querySelectorAll('[data-panel]').forEach(b=>b.onclick=()=>{const p=b.da
 document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal'){document.getElementById('modal').classList.remove('show');document.getElementById('modalOk').style.display='inline-block'}});
 document.getElementById('gift').onclick=()=>{coins+=15;save();toast('هدية ترحيب! +15 عملة 🪙')};
 document.getElementById('settings').onclick=()=>open('إعدادات حارتنا','حافظنا على واجهة بسيطة وواضحة عشان مساحة اللعب تفضل كبيرة.',false);
-save();resize();window.addEventListener('resize',resize);if(!localStorage.getItem('haretna_v2_started')){open('أهلاً بيك في حارتنا! 💙','اختار اسم شخصيتك وابدأ جولتك في الساحة.',true,'ابدأ اللعب');try{localStorage.setItem('haretna_v2_started','1')}catch(e){}}
+save();resize();document.getElementById('hero').style.left=(W/2+player.x*.55)+'px';document.getElementById('hero').style.top=(H*.63+player.y*.32)+'px';window.addEventListener('resize',()=>{resize();document.getElementById('hero').style.left=(W/2+player.x*.55)+'px';document.getElementById('hero').style.top=(H*.63+player.y*.32)+'px'});if(!localStorage.getItem('haretna_v2_started')){open('أهلاً بيك في حارتنا! 💙','اختار اسم شخصيتك وابدأ جولتك في الساحة.',true,'ابدأ اللعب');try{localStorage.setItem('haretna_v2_started','1')}catch(e){}}
 draw();
 })();
 </script></body></html>
