@@ -322,7 +322,7 @@ fountain.visible=false;
 const grandPlaza=new THREE.Group();haretnaArt.add(grandPlaza);
 const stoneGold=mat(0xd6ad69,.48),creamStone=mat(0xe9d4b4,.72),roseStone=mat(0xb97868,.7);
 function plazaRing(parent,r,t,y,color){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,72),color);m.rotation.x=Math.PI/2;m.position.y=y;parent.add(m);return m}
-const medallion=new THREE.Mesh(new THREE.CylinderGeometry(8.9,8.9,.12,96),mat(0xc5a889));medallion.position.y=.12;grandPlaza.add(medallion);
+const plazaMedallion=new THREE.Mesh(new THREE.CylinderGeometry(8.9,8.9,.12,96),mat(0xc5a889));plazaMedallion.position.y=.12;grandPlaza.add(plazaMedallion);
 for(let r=3.1;r<=8.1;r+=1.25)plazaRing(grandPlaza,r,.055,.205,r%2?stoneGold:creamStone);
 for(let i=0;i<24;i++){const a=i*Math.PI/12;const tile=new THREE.Mesh(new THREE.BoxGeometry(.52,.045,1.5),mat(i%2?0xe8d5b7:0xb98270));tile.position.set(Math.cos(a)*6.25,.22,Math.sin(a)*6.25);tile.rotation.y=-a;grandPlaza.add(tile)}
 const showpiece=new THREE.Group();showpiece.position.y=.22;grandPlaza.add(showpiece);
