@@ -22,7 +22,6 @@
 <div id="hint">حرّك شخصيتك واستكشف الساحة · اضغط على المباني للتفاعل</div><div class="glass" id="chat"><div class="chatline" id="feed">👋 حارتنا: نورت الساحة! اقترب من الكافيه أو متجر الأزياء للتفاعل</div><div class="sendrow"><input id="msg" placeholder="اكتب رسالتك هنا..." maxlength="120"><button class="send" id="send">➤</button></div></div><div class="glass" id="toast"></div><div id="placePanel" role="dialog" aria-modal="true"><button class="placeClose" id="placeClose" aria-label="إغلاق">×</button><div id="placeIcon">📍</div><div id="placeTitle">مكان في حارتنا</div><div id="placeDesc"></div><div class="placeActions" id="placeActions"></div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const root=document.getElementById('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb9d0);scene.fog=new THREE.Fog(0x9bb9d0,65,145);
 const camera=new THREE.OrthographicCamera(-15,15,10,-10,.1,100);camera.position.set(18,22,22);camera.lookAt(0,0,0);
@@ -82,25 +81,6 @@ const arms=[limb(avatar,-.55,1.85,0,.22,.72,.23,skin),limb(avatar,.55,1.85,0,.22
 for(const x of [-.2,.2]){const foot=new THREE.Mesh(new THREE.BoxGeometry(.3,.16,.48),shoe);foot.position.set(x,.13,.12);foot.castShadow=true;avatar.add(foot)}
 avatar.position.set(0,0,5);
 // نظام المناطق والبوابات: وسط المدينة وحي مستقل قابل للتوسعة
-
-/* نماذج GLB فعلية عالية التفاصيل — تحمل بشكل مستقل ولا توقف تشغيل اللعبة عند فشل أي أصل */
-const townGLTFLoader=new GLTFLoader();
-function installTownModel(file,x,z,scale,rotation,oldObject,label){
- const url='https://models.vinish.dev/colorful-town/'+file+'.glb';
- townGLTFLoader.load(url,gltf=>{
-  const model=gltf.scene;
-  model.position.set(x,0,z);model.scale.setScalar(scale);model.rotation.y=rotation||0;
-  model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true;if(node.material){node.material.envMapIntensity=1.15;}}});
-  mainWorld.add(model);
-  if(oldObject)oldObject.visible=false;
-  if(label){model.userData.label=label;model.userData.zone='center';model.userData.front=8;interactables.push(model);}
-  console.info('Loaded detailed town model:',file);
- },undefined,error=>console.warn('Town model unavailable; keeping original scene object:',file,error));
-}
-installTownModel('corner-cafe',-18,0,.9,Math.PI/2,cafe,'☕ كافيه حارتنا');
-installTownModel('flower-shop',18,0,1.05,-Math.PI/2,fashion,'👗 متجر الأزياء');
-installTownModel('garden-home',0,-25,.82,0,home,'🏡 منزل الأحلام');
-installTownModel('fountain-plaza',0,24,.82,0,null,'⛲ ساحة النافورة');
 const mainWorld=new THREE.Group();const originalWorld=[...scene.children].filter(o=>!o.isLight&&o!==avatar);
 originalWorld.forEach(o=>{scene.remove(o);mainWorld.add(o)});scene.add(mainWorld);
 const portalFrame=new THREE.Group();portalFrame.position.set(0,0,-37);mainWorld.add(portalFrame);
