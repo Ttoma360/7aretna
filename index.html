@@ -22,7 +22,6 @@
 <div id="hint">حرّك شخصيتك واستكشف الساحة · اضغط على المباني للتفاعل</div><div class="glass" id="chat"><div class="chatline" id="feed">👋 حارتنا: نورت الساحة! اقترب من الكافيه أو متجر الأزياء للتفاعل</div><div class="sendrow"><input id="msg" placeholder="اكتب رسالتك هنا..." maxlength="120"><button class="send" id="send">➤</button></div></div><div class="glass" id="toast"></div><div id="placePanel" role="dialog" aria-modal="true"><button class="placeClose" id="placeClose" aria-label="إغلاق">×</button><div id="placeIcon">📍</div><div id="placeTitle">مكان في حارتنا</div><div id="placeDesc"></div><div class="placeActions" id="placeActions"></div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
 const root=document.getElementById('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb9d0);scene.fog=new THREE.Fog(0x9bb9d0,65,145);
 const camera=new THREE.OrthographicCamera(-15,15,10,-10,.1,100);camera.position.set(18,22,22);camera.lookAt(0,0,0);
@@ -209,26 +208,6 @@ for(let i=0;i<4;i++){
  ambientBirds.push(bird);
 }
 
-
-/* أصول ثلاثية الأبعاد فعلية لوسط حارتنا — نماذج GLB مرخصة CC BY 4.0 */
-const townAssetLoader=new GLTFLoader();
-const townAssetCredits=document.createElement('div');
-townAssetCredits.textContent='3D assets: vinish.dev · CC BY 4.0';
-townAssetCredits.style.cssText='position:absolute;right:8px;bottom:5px;z-index:4;padding:3px 7px;border-radius:8px;background:#07152b88;color:#dce8f7;font:9px system-ui;pointer-events:none';
-root.appendChild(townAssetCredits);
-function loadTownAsset(file,position,scale,rotation,oldObject,label){
- townAssetLoader.load('https://models.vinish.dev/colorful-town/'+file+'.glb',gltf=>{
-  const model=gltf.scene;model.position.set(position.x,position.y||0,position.z);model.scale.setScalar(scale);model.rotation.y=rotation||0;
-  model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;if(o.material){o.material.envMapIntensity=1.15}}});
-  mainWorld.add(model);
-  if(oldObject)oldObject.visible=false;
-  model.userData.label=label;model.userData.zone='center';model.userData.front=7;interactables.push(model);
- },undefined,error=>console.warn('تعذر تحميل الأصل ثلاثي الأبعاد:',file,error));
-}
-loadTownAsset('corner-cafe',{x:-10,z:-10},.72,0,cafe,'☕ كافيه حارتنا');
-loadTownAsset('flower-shop',{x:10,z:-10},.78,0,fashion,'🌸 متجر الأزياء');
-loadTownAsset('garden-home',{x:-10,z:12},.67,0,home,'🏡 منزل الأحلام');
-loadTownAsset('fountain-plaza',{x:0,z:0},.66,0,fountain,'⛲ نافورة وسط حارتنا');
 
 let currentZone='center',nearPortal=false,transitioning=false;
 const portalButton=document.getElementById('portalPrompt'),zoneName=document.getElementById('zoneName'),zoneFade=document.getElementById('zoneFade');
