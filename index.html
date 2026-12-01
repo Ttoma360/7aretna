@@ -215,23 +215,20 @@ function renderZoneMap(){
  if(currentZone==='center'){
   mapTitle.textContent='🗺️ خريطة وسط حارتنا';
   mapCanvas.innerHTML='<div class="mapRoad h"></div><div class="mapRoad v"></div><div class="mapRoad outer"></div><div class="mapRoad outerV"></div><div class="mapRoad outerV r"></div><div class="mapDistrict" style="left:50%;top:8%">بوابة الشمال</div><div class="mapDistrict" style="left:50%;top:21%;background:#8b58c9">🚪 بوابة حي الورود</div><div class="mapDistrict" style="left:82%;top:82%">حي الورود</div><div class="mapDistrict" style="left:8%;top:60%">سوق الحرفيين</div><div class="mapDistrict" style="left:92%;top:38%">شارع المطاعم</div><div class="mapDistrict center" style="left:50%;top:50%">وسط المدينة</div><div class="playerMarker" id="mapPlayer" title="موقع شخصيتك"></div>';
-  mapNote.textContent='خريطة وسط المدينة: الساحة الرئيسية والشوارع والأحياء المتصلة بها.';
+  mapNote.textContent='خريطة وسط المدينة: الساحة الرئيسية والبوابات المؤدية إلى مناطق حارتنا السبع.';
  }else if(currentZone==='roses'){
   mapTitle.textContent='🗺️ خريطة حي الورود';
   mapCanvas.innerHTML='<div class="roseMapPath rosePathH"></div><div class="roseMapPath rosePathV"></div><div class="roseMapPath rosePathLeft"></div><div class="roseMapPath rosePathRight"></div><div class="roseMapGarden">🌳 حديقة الورد</div><div class="roseMapFountain">⛲</div><div class="roseMapHouse roseHouseA">🏡 بيت الورد</div><div class="roseMapHouse roseHouseB">🏡 بيت الياسمين</div><div class="roseMapHouse roseHouseC">🏡 دار البنفسج</div><div class="roseMapHouse roseHouseD">🏡 بيت النور</div><div class="roseMapGate">🚪 بوابة وسط حارتنا</div><div class="playerMarker" id="mapPlayer" title="موقع شخصيتك"></div>';
   mapNote.textContent='خريطة حي الورود: الحديقة والنافورة والبيوت الأربعة وبوابة العودة إلى وسط حارتنا.';
  }else if(currentZone==='games'){
   mapTitle.textContent='🗺️ خريطة مدينة الألعاب';
-  mapCanvas.innerHTML='<div class="mapRoad h"></div><div class="mapRoad v"></div><div class="mapDistrict" style="left:28%;top:34%">⚽ ملعب الكورة</div><div class="mapDistrict" style="left:72%;top:34%">🏀 الباسكت</div><div class="mapDistrict" style="left:50%;top:78%">🎲 صالة اللودو</div><div class="playerMarker" id="mapPlayer"></div>';
+  mapCanvas.innerHTML='<div class="mapRoad h"></div><div class="mapRoad v"></div><div class="mapDistrict" style="left:28%;top:34%">⚽ ملعب الكورة</div><div class="mapDistrict" style="left:72%;top:34%">🏀 الباسكت</div><div class="mapDistrict" style="left:50%;top:76%">🎲 صالة اللودو</div><div class="mapDistrict center" style="left:50%;top:50%">🎮 مدينة الألعاب</div><div class="roseMapGate">🚪 بوابة وسط حارتنا</div><div class="playerMarker" id="mapPlayer" title="موقع شخصيتك"></div>';
   mapNote.textContent='مدينة الألعاب: ملاعب وصالات وأنشطة جماعية.';
  }else{
   const d=districtMeta[currentZone];mapTitle.textContent='🗺️ خريطة '+d.name;
   const maps={crafts:['🏺 سوق الفخار','🧵 سوق الملابس','🎁 سوق الهدايا','🪚 ورشة النجارة'],food:['🍲 مطاعم الحارة','☕ الكافيهات','🥤 العصائر','🍰 الحلويات'],coast:['🌊 البحر','⛵ المرسى','☕ كافيه الكورنيش','🌴 الممشى'],fair:['🎡 عجلة الملاهي','🪞 بيت المرايا','🚗 عربات التصادم','🎠 صالة الألعاب']};
   mapCanvas.innerHTML='<div class="mapRoad h"></div><div class="mapRoad v"></div>'+maps[currentZone].map((label,i)=>'<div class="mapDistrict" style="left:'+([25,72,28,72][i])+'%;top:'+([28,30,68,70][i])+'%">'+label+'</div>').join('')+'<div class="mapDistrict center" style="left:50%;top:50%">🚪 بوابة العودة</div><div class="playerMarker" id="mapPlayer"></div>';
   mapNote.textContent=d.detail+' — خريطة المنطقة وبوابة العودة إلى وسط حارتنا.';
- }
-  mapCanvas.innerHTML='<div class="mapRoad h"></div><div class="mapRoad v"></div><div class="mapDistrict" style="left:28%;top:34%">⚽ ملعب الكورة</div><div class="mapDistrict" style="left:72%;top:34%">🏀 ملعب الباسكت</div><div class="mapDistrict" style="left:50%;top:76%">🎲 صالة اللودو</div><div class="mapDistrict center" style="left:50%;top:50%">🎮 مدينة الألعاب</div><div class="roseMapGate">🚪 بوابة وسط حارتنا</div><div class="playerMarker" id="mapPlayer" title="موقع شخصيتك"></div>';
-  mapNote.textContent='خريطة مدينة الألعاب: ملاعب الكورة والباسكت وصالة اللودو والألعاب الإلكترونية.';
  }
 }
 function openCityMap(){renderZoneMap();cityMap.dataset.zone=currentZone;cityMap.classList.add('open');cityMap.setAttribute('aria-hidden','false')}
