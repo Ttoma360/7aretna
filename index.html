@@ -15,13 +15,15 @@
 .mapDistrict{position:absolute;transform:translate(-50%,-50%);padding:5px 7px;border-radius:9px;background:#233954df;border:1px solid #ffffff66;color:white;font-size:clamp(9px,2.5vw,12px);font-weight:800;white-space:nowrap;text-align:center;box-shadow:0 3px 10px #0004}.mapDistrict.center{background:#f0bd65;color:#382a1b}.playerMarker{position:absolute;width:17px;height:17px;border:3px solid white;border-radius:50%;background:#ffdf45;box-shadow:0 0 0 5px #ffd83b55,0 0 16px #fff;transform:translate(-50%,-50%);z-index:3;left:50%;top:50%;transition:left .12s linear,top .12s linear}.mapLegend{display:flex;align-items:center;gap:8px;margin-top:12px;color:#e7efff;font-size:12px}.mapLegend i{width:11px;height:11px;border-radius:50%;background:#ffdf45;border:2px solid white;box-shadow:0 0 0 3px #ffd83b44}.mapNote{margin-top:9px;color:#c7d7ee;font-size:11px;line-height:1.6}@media(max-height:520px){.mapPanel{max-width:360px;padding:10px}.mapCanvas{max-height:62vh}}button{font:inherit}.tool:active,.pad:active{transform:scale(.94)}@media(max-width:600px){.stats{gap:4px}.pill{padding:7px 8px;font-size:11px}.profile{min-width:0;padding:6px 8px;gap:6px}.face{font-size:27px}.muted{font-size:9px}.brand{top:82px;font-size:13px;padding:8px 13px}#tools{right:8px;top:34%;gap:7px}.tool{width:46px;height:46px;font-size:21px;border-radius:15px}#chat{left:9px;right:9px;bottom:calc(env(safe-area-inset-bottom) + 7px)}.chatline{min-height:34px;padding:7px 10px}#hint{display:none}#pad{width:96px;height:96px;left:12px;bottom:calc(env(safe-area-inset-bottom) + 154px)}}@media(min-width:800px){#pad{bottom:24px}#chat{left:auto;right:18px;width:390px;bottom:18px}#hint{bottom:24px}#tools{right:20px;top:35%}.brand{top:100px}}
 @media (orientation:landscape) and (max-height:520px){#top{top:5px;left:7px;right:7px;gap:4px}.stats{gap:4px}.pill{padding:5px 7px;font-size:10px}.profile{padding:4px 7px;min-width:0}.face{font-size:22px}.muted{font-size:8px}.brand{top:6px;left:50%;font-size:11px;padding:5px 10px;opacity:.9}#tools{right:7px;top:50%;transform:translateY(-50%);gap:5px}.tool{width:38px;height:38px;font-size:18px;border-radius:13px}#pad{left:8px;bottom:8px;width:78px;height:78px}#stick{width:34px;height:34px}#chat{right:54px;left:auto;bottom:7px;width:min(330px,42vw);max-width:none}.chatline{min-height:26px;padding:4px 8px;font-size:10px}.sendrow{padding:4px;gap:4px}.sendrow input{font-size:11px;padding:4px}.send{width:34px;height:32px}#hint{display:none}}#root{touch-action:none}
 #placePanel{position:absolute;z-index:15;left:50%;top:50%;transform:translate(-50%,-46%) scale(.96);width:min(88vw,350px);padding:17px 16px 14px;background:linear-gradient(155deg,#29476bf7,#101f3df7);border:1px solid #ffffff70;border-radius:23px;box-shadow:0 22px 65px #0009;backdrop-filter:blur(16px);display:none;color:white;text-align:center}#placePanel.open{display:block;animation:placeIn .2s ease-out forwards}@keyframes placeIn{to{transform:translate(-50%,-50%) scale(1)}}#placeIcon{font-size:35px;margin-bottom:4px}#placeTitle{font-size:19px;font-weight:950;margin-bottom:6px}#placeDesc{font-size:12px;line-height:1.7;color:#dce9fb;margin:0 4px 14px}.placeActions{display:grid;gap:8px}.placeAction{width:100%;padding:11px 12px;border:1px solid #ffffff45;border-radius:13px;background:#ffffff1c;color:#fff;font-weight:850;font-size:13px}.placeAction.primary{background:linear-gradient(135deg,#78dcff,#258ce9);border:0}.placeClose{position:absolute;left:10px;top:9px;width:30px;height:30px;border:1px solid #ffffff45;border-radius:10px;background:#ffffff18;color:white;font-size:19px}
-</style></head><body><div id="game"><div id="top"><div class="stats"><div class="glass pill">⚙️</div><div class="glass pill">🎁</div><div class="glass pill">25 💎</div><div class="glass pill">180 🪙</div></div><div class="glass profile"><div><b id="pname">To0mas</b><div class="muted">المستوى 1 · مواطن جديد</div></div><div class="face">🧑🏻‍🦱</div></div></div><div class="glass brand">✨ حــارتــنــا · عالمك وأصحابك ✨</div>
+</style><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script></head><body><div id="game"><div id="top"><div class="stats"><div class="glass pill">⚙️</div><div class="glass pill">🎁</div><div class="glass pill">25 💎</div><div class="glass pill">180 🪙</div></div><div class="glass profile"><div><b id="pname">To0mas</b><div class="muted">المستوى 1 · مواطن جديد</div></div><div class="face">🧑🏻‍🦱</div></div></div><div class="glass brand">✨ حــارتــنــا · عالمك وأصحابك ✨</div>
 <div id="tools"><button class="glass tool" id="zoomIn" aria-label="تقريب">＋</button><button class="glass tool" id="zoomOut" aria-label="إبعاد">－</button><button class="glass tool" id="focusPlayer" aria-label="العودة للشخصية" title="العودة للشخصية">⌖</button><button class="glass tool" id="findPortal" aria-label="قائمة بوابات حارتنا" title="قائمة بوابات حارتنا">🚪</button><button class="glass tool" data-action="map">🗺️</button><button class="glass tool" data-action="friends">👥</button><button class="glass tool" data-action="shop">🛍️</button><button class="glass tool" data-action="dance">💃</button></div>
 <button id="portalPrompt" type="button">✨ دخول حي الورود</button><div id="portalMenu" aria-hidden="true"></div><div id="zoneName">🏙️ وسط حارتنا</div><div id="zoneFade"></div>
 <div id="cityMap" aria-hidden="true"><div class="mapPanel"><div class="mapHead"><strong>🗺️ خريطة حارتنا</strong><button class="mapClose" id="closeMap" aria-label="إغلاق">×</button></div><div class="mapCanvas"><div class="mapRoad h"></div><div class="mapRoad v"></div><div class="mapRoad outer"></div><div class="mapRoad outerV"></div><div class="mapRoad outerV r"></div><div class="mapDistrict" style="left:50%;top:8%">بوابة الشمال</div><div class="mapDistrict" style="left:50%;top:21%;background:#8b58c9">🚪 بوابة حي الورود</div><div class="mapDistrict" style="left:82%;top:82%">حي الورود</div><div class="mapDistrict" style="left:8%;top:60%">سوق الحرفيين</div><div class="mapDistrict" style="left:92%;top:38%">شارع المطاعم</div><div class="mapDistrict center" style="left:50%;top:50%">وسط المدينة</div><div class="playerMarker" id="mapPlayer" title="موقع شخصيتك"></div></div><div class="mapLegend"><i></i> موقع شخصيتك الحالي</div><div class="mapNote">الخريطة تتغير تلقائيًا حسب الحي الذي تستكشفه.</div></div></div><div id="pad" aria-label="عصا تحكم باللمس"><div id="stick"></div></div>
 <div id="hint">حرّك شخصيتك واستكشف الساحة · اضغط على المباني للتفاعل</div><div class="glass" id="chat"><div class="chatline" id="feed">👋 حارتنا: نورت الساحة! اقترب من الكافيه أو متجر الأزياء للتفاعل</div><div class="sendrow"><input id="msg" placeholder="اكتب رسالتك هنا..." maxlength="120"><button class="send" id="send">➤</button></div></div><div class="glass" id="toast"></div><div id="placePanel" role="dialog" aria-modal="true"><button class="placeClose" id="placeClose" aria-label="إغلاق">×</button><div id="placeIcon">📍</div><div id="placeTitle">مكان في حارتنا</div><div id="placeDesc"></div><div class="placeActions" id="placeActions"></div></div></div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+// Optional GLB pipeline: a loader failure never blocks the core game.
+const gltfLoaderReady=import('https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js').then(m=>new m.GLTFLoader()).catch(error=>{console.warn('3D asset loader unavailable; using stable fallback scene.',error);return null;});
 const root=document.getElementById('game');
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x9bb9d0);scene.fog=new THREE.Fog(0x9bb9d0,65,145);
 const camera=new THREE.OrthographicCamera(-15,15,10,-10,.1,100);camera.position.set(18,22,22);camera.lookAt(0,0,0);
@@ -170,6 +172,48 @@ const districtMeta={
  coast:{name:'الكورنيش',icon:'🌊',detail:'بحر وقوارب وممشى وجلسات',world:coastWorld,spawn:{x:0,z:25}},
  fair:{name:'مدينة الملاهي',icon:'🎡',detail:'عجلة ملاهي وألعاب ومغامرات',world:fairWorld,spawn:{x:0,z:25}}
 };
+// مجسمات GLB حقيقية (CC0) تُحمّل بشكل اختياري؛ فشل التحميل لا يعطّل اللعبة.
+function findDistrictBuilding(world,labelPart){
+ return interactables.find(item=>item.parent===world&&String(item.userData.label||'').includes(labelPart));
+}
+function loadRealAsset(url,parent,{width=12,depth=10,height=8,replace=false,rotation=0}={}){
+ if(!parent)return;
+ gltfLoaderReady.then(loader=>{
+  if(!loader)return;
+  loader.load(url,gltf=>{
+   const model=gltf.scene;
+   const bounds=new THREE.Box3().setFromObject(model);
+   const size=bounds.getSize(new THREE.Vector3());
+   const center=bounds.getCenter(new THREE.Vector3());
+   const fit=Math.min(width/Math.max(size.x,.001),depth/Math.max(size.z,.001),height/Math.max(size.y,.001));
+   model.scale.setScalar(fit);
+   model.position.set(-center.x*fit,-bounds.min.y*fit,-center.z*fit);
+   model.rotation.y=rotation;
+   model.traverse(node=>{if(node.isMesh){node.castShadow=true;node.receiveShadow=true}});
+   parent.add(model);
+   if(replace)parent.children.forEach(child=>{if(child!==model)child.visible=false});
+  },undefined,error=>console.warn('Could not load optional 3D model:',url,error));
+ }).catch(error=>console.warn('Optional 3D asset setup failed:',error));
+}
+const celebrationStage=new THREE.Group();
+celebrationStage.position.set(0,0,-23);
+celebrationStage.userData.label='🎭 منصة الاحتفالات';
+celebrationStage.userData.zone='center';
+celebrationStage.userData.front=5;
+mainWorld.add(celebrationStage);
+interactables.push(celebrationStage);
+loadRealAsset('https://cdn.3dassets.dev/assets/28717/v1/model.glb',celebrationStage,{width:12,depth:12,height:9});
+loadRealAsset('https://cdn.3dassets.dev/assets/28684/v1/model.glb',findDistrictBuilding(fairWorld,'صالة الألعاب'),{width:13,depth:9,height:8,replace:true});
+loadRealAsset('https://cdn.3dassets.dev/assets/28683/v1/model.glb',findDistrictBuilding(foodWorld,'مطعم الحارة'),{width:13,depth:10,height:8,replace:true});
+const fairEntrance=new THREE.Group();
+fairEntrance.position.set(0,0,-32);
+fairEntrance.userData.label='🎟️ بوابة مدينة الملاهي';
+fairEntrance.userData.zone='fair';
+fairEntrance.userData.front=7;
+fairWorld.add(fairEntrance);
+interactables.push(fairEntrance);
+loadRealAsset('https://cdn.3dassets.dev/assets/28674/v1/model.glb',fairEntrance,{width:15,depth:7,height:10});
+
 
 
 /* لمسات الحياة: إنارة وأحواض زهور في كل أحياء حارتنا */
