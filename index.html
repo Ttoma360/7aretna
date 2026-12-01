@@ -320,6 +320,9 @@ for(const p of [[-18,-15],[-6,-15],[6,-15],[18,-15]])terraceTable(...p);
 
 /* HARETNA DISTRICT FINISH PASS — cohesive floors and detailed storefront facades */
 (()=>{
+ try{
+  roseWorld.userData.zone='roses';
+  gamesWorld.userData.zone='games';
  const worlds=[roseWorld,gamesWorld,craftsWorld,foodWorld,fairWorld];
  const palettes={
   roses:{floor:'#d6c9b5',stone:'#c5ad96',accent:'#d58eae',roof:'#8e617a'},
@@ -414,6 +417,7 @@ for(const p of [[-18,-15],[-6,-15],[6,-15],[18,-15]])terraceTable(...p);
  coastBase.rotation.x=-Math.PI/2;coastBase.position.set(0,.137,32);coastBase.receiveShadow=true;coastWorld.add(coastBase);
  const promenade=new THREE.Mesh(new THREE.PlaneGeometry(100,7),new THREE.MeshStandardMaterial({map:stoneTexture('#c9b79d','rgba(100,90,78,.25)'),roughness:.95}));
  promenade.rotation.x=-Math.PI/2;promenade.position.set(0,.18,7);promenade.receiveShadow=true;coastWorld.add(promenade);
+}catch(error){console.error('Haretna district finish pass skipped safely:',error)}
 })();
 
 /* HARETNA GRAND PLAZA — monumental fountain, mosaic and garden details */
