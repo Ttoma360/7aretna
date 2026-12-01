@@ -421,7 +421,7 @@ for(const p of [[-18,-15],[-6,-15],[6,-15],[18,-15]])terraceTable(...p);
 })();
 
 /* HARETNA GRAND PLAZA — monumental fountain, mosaic and garden details */
-fountain.visible=false;
+(()=>{try{
 const grandPlaza=new THREE.Group();haretnaArt.add(grandPlaza);
 const stoneGold=mat(0xd6ad69,.48),creamStone=mat(0xe9d4b4,.72),roseStone=mat(0xb97868,.7);
 function plazaRing(parent,r,t,y,color){const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,10,72),color);m.rotation.x=Math.PI/2;m.position.y=y;parent.add(m);return m}
@@ -447,6 +447,9 @@ const fountainGlow=new THREE.PointLight(0x79dfff,2.2,19);fountainGlow.position.s
 for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4,x=Math.cos(a)*10.8,z=Math.sin(a)*10.8,pl=new THREE.Group();pl.position.set(x,0,z);grandPlaza.add(pl);const base=new THREE.Mesh(new THREE.CylinderGeometry(1.25,1.38,.42,12),roseStone);base.position.y=.25;pl.add(base);const soil=new THREE.Mesh(new THREE.CylinderGeometry(1.12,1.12,.12,12),mat(0x594638));soil.position.y=.5;pl.add(soil);for(let j=0;j<5;j++){const ang=j*Math.PI*2/5,stem=new THREE.Mesh(new THREE.CylinderGeometry(.035,.06,.85,7),mat(0x477a4d));stem.position.set(Math.cos(ang)*.48,.9,Math.sin(ang)*.48);stem.rotation.z=Math.cos(ang)*-.24;stem.rotation.x=Math.sin(ang)*.24;pl.add(stem);const flower=new THREE.Mesh(new THREE.SphereGeometry(.24,10,8),mat([0xf4a1c0,0xffd477,0xc5a8f2,0xfff0d4,0xf08f76][j]));flower.position.set(Math.cos(ang)*.48,1.35,Math.sin(ang)*.48);pl.add(flower)}}
 function plazaLantern(x,z){const g=new THREE.Group();g.position.set(x,0,z);grandPlaza.add(g);const bronze=mat(0x725044,.38),glow=new THREE.MeshStandardMaterial({color:0xffdf9b,emissive:0xffb94f,emissiveIntensity:1.25,roughness:.25});box(g,0,0,0,.2,3.4,.2,0x725044);const cap=new THREE.Mesh(new THREE.CylinderGeometry(.52,.36,.25,8),bronze);cap.position.y=3.48;g.add(cap);const glassBox=new THREE.Mesh(new THREE.BoxGeometry(.72,.92,.72),glow);glassBox.position.y=2.98;g.add(glassBox);const roof=new THREE.Mesh(new THREE.ConeGeometry(.58,.5,8),bronze);roof.position.y=3.68;g.add(roof);const light=new THREE.PointLight(0xffc978,1.15,11);light.position.y=3;g.add(light)}
 for(const p of [[-16,-5],[16,-5],[-16,5],[16,5]])plazaLantern(...p);
+
+fountain.visible=false;
+}catch(error){console.error('Haretna fountain/plaza decoration skipped safely:',error)}})();
 
 /* غيوم وطيور خفيفة تحلّق فوق المدينة */
 const skyClouds=[];
