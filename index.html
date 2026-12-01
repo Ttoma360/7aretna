@@ -459,25 +459,21 @@ fountain.visible=false;
  shops.forEach((shop,index)=>{
   const w=10,d=8,trim=trimMats[index%trimMats.length];
   const upper=new THREE.Group();shop.add(upper);
-  const wallColors=[0xe8c9ad,0xd4c3b5,0xe6d0a6,0xc8d7bd];
-  const wall=mat(wallColors[index%wallColors.length]);
-  const upperShell=new THREE.Mesh(new THREE.BoxGeometry(w-.5,2.65,d-.45),wall);
-  upperShell.position.set(0,8.15,0);upperShell.castShadow=true;upperShell.receiveShadow=true;upper.add(upperShell);
+  const wall=mat([0xe8c9ad,0xd4c3b5,0xe6d0a6,0xc8d7bd][index%4]);
+  const upperBand=new THREE.Mesh(new THREE.BoxGeometry(w-.7,.16,.18),trim);upperBand.position.set(0,6.45,d/2+.12);upper.add(upperBand);
   for(const side of [-1,1]){
    const wx=side*2.25;
-   const frame=new THREE.Mesh(new THREE.BoxGeometry(2.05,1.75,.16),mat(0x604a43));frame.position.set(wx,8.15,d/2-.18);upper.add(frame);
-   const pane=new THREE.Mesh(new THREE.BoxGeometry(1.78,1.48,.08),new THREE.MeshStandardMaterial({color:0x9edce9,emissive:0x7eb9d0,emissiveIntensity:.28,roughness:.18}));pane.position.set(wx,8.15,d/2-.08);upper.add(pane);
-   const cross=new THREE.Mesh(new THREE.BoxGeometry(.09,1.55,.12),trim);cross.position.set(wx,8.15,d/2-.01);upper.add(cross);
-   const sill=new THREE.Mesh(new THREE.BoxGeometry(2.3,.16,.42),trim);sill.position.set(wx,7.25,d/2+.02);upper.add(sill);
-   const balcony=new THREE.Group();balcony.position.set(wx,7.42,d/2+.38);upper.add(balcony);
-   const rail=new THREE.Mesh(new THREE.BoxGeometry(2.3,.12,.12),trim);rail.position.y=.5;balcony.add(rail);
-   for(let k=0;k<5;k++){const post=new THREE.Mesh(new THREE.BoxGeometry(.07,.58,.07),trim);post.position.set(-1.05+k*.525,.25,0);balcony.add(post)}
-   const flowerBox=new THREE.Mesh(new THREE.BoxGeometry(1.85,.24,.42),mat(0x98634c));flowerBox.position.set(wx,7.2,d/2+.52);upper.add(flowerBox);
-   for(let k=0;k<5;k++){const bloom=new THREE.Mesh(new THREE.SphereGeometry(.11,8,7),mat([0xe88eaa,0xf1c76d,0xb49be1][(k+index)%3]));bloom.position.set(wx-.7+k*.35,7.48,d/2+.55);upper.add(bloom)}
+   const frame=new THREE.Mesh(new THREE.BoxGeometry(1.85,1.25,.16),mat(0x604a43));frame.position.set(wx,5.35,d/2-.18);upper.add(frame);
+   const pane=new THREE.Mesh(new THREE.BoxGeometry(1.58,.99,.08),new THREE.MeshStandardMaterial({color:0x9edce9,emissive:0x7eb9d0,emissiveIntensity:.38,roughness:.18}));pane.position.set(wx,5.35,d/2-.08);upper.add(pane);
+   const cross=new THREE.Mesh(new THREE.BoxGeometry(.09,1.08,.12),trim);cross.position.set(wx,5.35,d/2-.01);upper.add(cross);
+   const sill=new THREE.Mesh(new THREE.BoxGeometry(2.05,.14,.35),trim);sill.position.set(wx,4.68,d/2+.02);upper.add(sill);
+   const balcony=new THREE.Group();balcony.position.set(wx,4.78,d/2+.3);upper.add(balcony);
+   const rail=new THREE.Mesh(new THREE.BoxGeometry(2.05,.11,.12),trim);rail.position.y=.48;balcony.add(rail);
+   for(let k=0;k<5;k++){const post=new THREE.Mesh(new THREE.BoxGeometry(.065,.55,.065),trim);post.position.set(-.92+k*.46,.23,0);balcony.add(post)}
+   const flowerBox=new THREE.Mesh(new THREE.BoxGeometry(1.7,.2,.35),mat(0x98634c));flowerBox.position.set(wx,4.63,d/2+.42);upper.add(flowerBox);
+   for(let k=0;k<5;k++){const bloom=new THREE.Mesh(new THREE.SphereGeometry(.1,8,7),mat([0xe88eaa,0xf1c76d,0xb49be1][(k+index)%3]));bloom.position.set(wx-.65+k*.325,4.86,d/2+.45);upper.add(bloom)}
   }
-  const cornice=new THREE.Mesh(new THREE.BoxGeometry(w+.2,.22,d+.2),trim);cornice.position.y=9.48;upper.add(cornice);
-  const roof=new THREE.Mesh(new THREE.ConeGeometry(6.4,2.15,4),mat([0x75516d,0x536783,0x8c654d,0x55745c][index%4]));roof.rotation.y=Math.PI/4;roof.position.set(0,10.55,0);roof.scale.z=.78;roof.castShadow=true;upper.add(roof);
-  for(let x=-4;x<=4;x+=.5){const beam=new THREE.Mesh(new THREE.BoxGeometry(.035,.035,7.2),mat(0xe5c59b));beam.position.set(x,9.65,0);upper.add(beam)}
+  const cornice=new THREE.Mesh(new THREE.BoxGeometry(w+.25,.2,d+.2),trim);cornice.position.y=6.82;upper.add(cornice);
  });
  function streetLantern(x,z){
   const g=new THREE.Group();g.position.set(x,0,z);haretnaArt.add(g);
