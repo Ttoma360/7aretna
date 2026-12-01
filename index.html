@@ -156,7 +156,7 @@ function closeCityMap(){cityMap.classList.remove('open');cityMap.setAttribute('a
 const placePanel=document.getElementById('placePanel'),placeTitle=document.getElementById('placeTitle'),placeIcon=document.getElementById('placeIcon'),placeDesc=document.getElementById('placeDesc'),placeActions=document.getElementById('placeActions');
 function closePlacePanel(){placePanel.classList.remove('open')}
 function showPlacePanel(place){
- const label=place.userData.label||'مكان في حارتنا',plain=label.replace(/^\\S+\\s*/,''),isRose=place.userData.zone==='roses';
+ const label=place.userData.label||'مكان في حارتنا',parts=label.split(' '),plain=parts.slice(1).join(' ')||label,isRose=place.userData.zone==='roses';
  let desc='مكان من أماكن حارتنا، قرّب واستكشف تفاصيله';
  let actions=[['✨ استكشف المكان','explore']];
  if(label.includes('الكافيه')){desc='استراحة دافئة وسط حارتنا. هنا هتقدر تقابل أصحابك وتطلب مشروبك المفضل';actions=[['☕ اطلب قهوة','coffee'],['🪑 اقعد واستريح','relax']]}
@@ -169,7 +169,7 @@ function showPlacePanel(place){
  else if(label.includes('مطاعم')){desc='شارع المطاعم.. كل مرة تقدر تكتشف طعم جديد';actions=[['🍽️ استكشف المطاعم','food']]}
  else if(label.includes('نافورة')){desc='قلب حي الورود، مكان هادي تقدر تقف عنده وتستمتع بجمال الحديقة';actions=[['🌸 استمتع بالحديقة','garden']]}
  else if(isRose){desc='بيت جميل من بيوت حي الورود، لكل بيت حكاية وشخصية';actions=[['🌷 استكشف البيت','rosehome']]}
- placeIcon.textContent=(label.match(/^\\S+/)||['📍'])[0];placeTitle.textContent=plain||label;placeDesc.textContent=desc;
+ placeIcon.textContent=parts[0]||'📍';placeTitle.textContent=plain||label;placeDesc.textContent=desc;
  placeActions.innerHTML=actions.map((a,i)=>'<button class="placeAction '+(i===0?'primary':'')+'" data-place-action="'+a[1]+'">'+a[0]+'</button>').join('');
  placePanel.classList.add('open');
 }
