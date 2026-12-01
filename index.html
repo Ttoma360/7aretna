@@ -317,6 +317,105 @@ function terraceTable(x,z){const g=new THREE.Group();g.position.set(x,0,z);haret
 for(const p of [[-18,-15],[-6,-15],[6,-15],[18,-15]])terraceTable(...p);
 
 
+
+/* HARETNA DISTRICT FINISH PASS — cohesive floors and detailed storefront facades */
+(()=>{
+ const worlds=[roseWorld,gamesWorld,craftsWorld,foodWorld,fairWorld];
+ const palettes={
+  roses:{floor:'#d6c9b5',stone:'#c5ad96',accent:'#d58eae',roof:'#8e617a'},
+  games:{floor:'#c9c7b8',stone:'#b4b3a8',accent:'#6db5c7',roof:'#554d86'},
+  crafts:{floor:'#c9b79d',stone:'#aa947a',accent:'#d7a14f',roof:'#805b45'},
+  food:{floor:'#d9c5ad',stone:'#c5aa8d',accent:'#d88a67',roof:'#8a5c75'},
+  fair:{floor:'#cbbfd6',stone:'#b8a8c9',accent:'#e5b95e',roof:'#765b9b'}
+ };
+ function stoneTexture(base,grout){
+  const c=document.createElement('canvas');c.width=1024;c.height=1024;const x=c.getContext('2d');
+  x.fillStyle=base;x.fillRect(0,0,1024,1024);
+  for(let row=0;row<18;row++){
+   const offset=row%2?0:52;
+   for(let col=-1;col<10;col++){
+    const xx=col*116+offset,yy=row*58;
+    x.fillStyle='rgba(255,255,255,.10)';x.fillRect(xx+3,yy+3,108,50);
+    x.strokeStyle=grout;x.lineWidth=3;x.strokeRect(xx,yy,114,56);
+    x.fillStyle='rgba(91,71,58,.055)';x.fillRect(xx+8,yy+9,30,2);
+   }
+  }
+  for(let i=0;i<220;i++){x.fillStyle='rgba(90,70,60,.07)';x.beginPath();x.arc(Math.random()*1024,Math.random()*1024,Math.random()*2+1,0,Math.PI*2);x.fill()}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;return t;
+ }
+ function addDistrictFloor(world,key){
+  const p=palettes[key];if(!p)return;
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(96,96),new THREE.MeshStandardMaterial({map:stoneTexture(p.floor,'rgba(104,83,68,.28)'),roughness:.96}));
+  floor.rotation.x=-Math.PI/2;floor.position.y=.137;floor.receiveShadow=true;world.add(floor);
+  const curbMat=new THREE.MeshStandardMaterial({color:p.stone,roughness:.9});
+  for(const z of [-10,10]){
+   const walk=new THREE.Mesh(new THREE.BoxGeometry(92,.075,5.4),curbMat);walk.position.set(0,.19,z);walk.receiveShadow=true;world.add(walk);
+  }
+  for(const x of [-10,10]){
+   const walk=new THREE.Mesh(new THREE.BoxGeometry(5.4,.075,92),curbMat);walk.position.set(x,.19,0);walk.receiveShadow=true;world.add(walk);
+  }
+  const center=new THREE.Mesh(new THREE.CircleGeometry(5.2,64),new THREE.MeshStandardMaterial({color:p.stone,roughness:.88}));
+  center.rotation.x=-Math.PI/2;center.position.y=.205;world.add(center);
+  for(let i=0;i<4;i++){
+   const a=i*Math.PI/2;const marker=new THREE.Mesh(new THREE.BoxGeometry(.22,.04,3.6),new THREE.MeshStandardMaterial({color:p.accent,roughness:.7}));
+   marker.position.set(Math.cos(a)*3.35,.24,Math.sin(a)*3.35);marker.rotation.y=-a;world.add(marker);
+  }
+ }
+ function storefrontTexture(title,wall,trim){
+  const c=document.createElement('canvas');c.width=1024;c.height=768;const x=c.getContext('2d');
+  const grad=x.createLinearGradient(0,0,0,768);grad.addColorStop(0,wall);grad.addColorStop(1,'#f0dfc7');x.fillStyle=grad;x.fillRect(0,0,1024,768);
+  x.fillStyle=trim;x.fillRect(0,34,1024,105);x.fillRect(0,156,1024,18);
+  x.textAlign='center';x.fillStyle='#fff5df';x.font='bold 48px sans-serif';x.fillText(title.replace(/^[^ ]+ /,''),512,103);
+  for(const wx of [88,630]){
+   x.fillStyle='#634c47';x.fillRect(wx,245,300,320);x.fillStyle='#8dc6d2';x.fillRect(wx+15,260,270,290);
+   const sky=x.createLinearGradient(0,260,0,550);sky.addColorStop(0,'#a8d8e1');sky.addColorStop(1,'#e8e5ce');x.fillStyle=sky;x.fillRect(wx+15,260,270,290);
+   x.fillStyle='rgba(255,245,220,.9)';x.fillRect(wx+145,260,13,290);x.fillRect(wx+15,395,270,13);
+   x.fillStyle='rgba(255,255,255,.4)';x.fillRect(wx+30,275,20,250);
+   x.strokeStyle='#f7dfb8';x.lineWidth=17;x.strokeRect(wx+7,252,286,306);
+  }
+  x.fillStyle='#67483e';x.fillRect(415,490,194,278);x.fillStyle='#b97d5b';x.fillRect(432,505,160,263);
+  x.fillStyle='#f2d29a';x.fillRect(466,560,94,12);
+  x.fillStyle='rgba(255,255,255,.3)';x.fillRect(0,730,1024,38);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return t;
+ }
+ function dressBuilding(world,item,key,index){
+  const bounds=new THREE.Box3().setFromObject(item),size=bounds.getSize(new THREE.Vector3()),center=bounds.getCenter(new THREE.Vector3());
+  if(size.x<6.5||size.z<5.5||size.y<4.2)return;
+  const p=palettes[key],label=String(item.userData.label||'محل من حارتنا');
+  const wall=['#e8c8a7','#d6b9a5','#b8c8c5','#dfc59c','#c8b7d8'][index%5];
+  const texture=storefrontTexture(label,wall,p.accent);
+  const facade=new THREE.Mesh(new THREE.PlaneGeometry(size.x*.96,size.y*.9),new THREE.MeshStandardMaterial({map:texture,roughness:.86}));
+  facade.position.set(center.x,Math.max(1.8,center.y),bounds.max.z+.105);facade.castShadow=true;world.add(facade);
+  const trimMat=new THREE.MeshStandardMaterial({color:p.accent,roughness:.62});
+  const sign=new THREE.Mesh(new THREE.BoxGeometry(size.x*.82,.52,.22),trimMat);
+  sign.position.set(center.x,Math.min(size.y-.15,center.y+size.y*.37),bounds.max.z+.22);world.add(sign);
+  const canopy=new THREE.Group();canopy.position.set(center.x,bounds.min.y+Math.min(3.05,size.y*.48),bounds.max.z+.52);world.add(canopy);
+  for(let n=0;n<9;n++){
+   const stripe=new THREE.Mesh(new THREE.BoxGeometry(size.x*.92/9,.16,.95),new THREE.MeshStandardMaterial({color:n%2?0xffe8ca:p.accent,roughness:.72}));
+   stripe.position.x=(n-4)*size.x*.92/9;stripe.rotation.x=-.08;canopy.add(stripe);
+  }
+  for(const side of [-1,1]){
+   const pilaster=new THREE.Mesh(new THREE.BoxGeometry(.22,size.y*.92,.2),new THREE.MeshStandardMaterial({color:p.stone,roughness:.8}));
+   pilaster.position.set(center.x+side*(size.x*.48),center.y,bounds.max.z+.18);world.add(pilaster);
+   const cap=new THREE.Mesh(new THREE.BoxGeometry(.5,.2,.32),trimMat);cap.position.set(center.x+side*(size.x*.48),bounds.max.y+.12,bounds.max.z+.18);world.add(cap);
+  }
+  const roofLine=new THREE.Mesh(new THREE.BoxGeometry(size.x*1.06,.26,size.z*1.06),trimMat);
+  roofLine.position.set(center.x,bounds.max.y+.12,center.z);world.add(roofLine);
+  const step=new THREE.Mesh(new THREE.BoxGeometry(size.x*.42,.18,.72),new THREE.MeshStandardMaterial({color:0xe7d4b8,roughness:.9}));
+  step.position.set(center.x,bounds.min.y+.09,bounds.max.z+.48);world.add(step);
+ }
+ worlds.forEach((world)=>{
+  const key=world.userData.zone;addDistrictFloor(world,key);
+  const buildings=interactables.filter(item=>item.parent===world&&item.userData.label);
+  buildings.forEach((item,i)=>dressBuilding(world,item,key,i));
+ });
+ /* Coast keeps its sea visible; only the sandy promenade receives a finished tiled surface. */
+ const coastBase=new THREE.Mesh(new THREE.PlaneGeometry(100,34),new THREE.MeshStandardMaterial({map:stoneTexture('#d8c18e','rgba(125,100,70,.22)'),roughness:1}));
+ coastBase.rotation.x=-Math.PI/2;coastBase.position.set(0,.137,32);coastBase.receiveShadow=true;coastWorld.add(coastBase);
+ const promenade=new THREE.Mesh(new THREE.PlaneGeometry(100,7),new THREE.MeshStandardMaterial({map:stoneTexture('#c9b79d','rgba(100,90,78,.25)'),roughness:.95}));
+ promenade.rotation.x=-Math.PI/2;promenade.position.set(0,.18,7);promenade.receiveShadow=true;coastWorld.add(promenade);
+})();
+
 /* HARETNA GRAND PLAZA — monumental fountain, mosaic and garden details */
 fountain.visible=false;
 const grandPlaza=new THREE.Group();haretnaArt.add(grandPlaza);
