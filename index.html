@@ -318,6 +318,101 @@ for(const p of [[-18,-15],[-6,-15],[6,-15],[18,-15]])terraceTable(...p);
 
 
 
+
+/* HARETNA 3D ARCHITECTURE PASS — physical facade depth, arches, street furniture and trees */
+(()=>{
+ try{
+  const stone=mat(0xe6d2b2,.82),sand=mat(0xc89c72,.88),darkWood=mat(0x684638,.8),brass=mat(0xd6ad69,.42),glass3d=new THREE.MeshPhysicalMaterial({color:0x91d8e8,roughness:.14,metalness:.12,transparent:true,opacity:.78,clearcoat:1});
+  function addMesh(parent,geo,material,x,y,z,cast=true){const m=new THREE.Mesh(geo,material);m.position.set(x,y,z);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+  function arch(parent,x,y,z,r,material,depth=.12){const a=addMesh(parent,new THREE.TorusGeometry(r,depth,10,36,Math.PI),material,x,y,z);a.rotation.z=0;return a}
+  function shopDetail(x,z,trimColor){
+   const g=new THREE.Group();g.position.set(x,0,z);haretnaArt.add(g);
+   const trim=mat(trimColor,.62),frame=mat(0x684b43,.75);
+   // Full-height entrance portal with real columns, lintel and a raised stone threshold.
+   addMesh(g,new THREE.CylinderGeometry(.19,.24,3.35,14),stone,-3.85,1.68,4.16);
+   addMesh(g,new THREE.CylinderGeometry(.19,.24,3.35,14),stone,3.85,1.68,4.16);
+   addMesh(g,new THREE.BoxGeometry(8.05,.34,.48),trim,0,3.35,4.18);
+   for(const xw of [-3.85,3.85]){addMesh(g,new THREE.CylinderGeometry(.27,.27,.12,16),brass,xw,.16,4.16);addMesh(g,new THREE.CylinderGeometry(.25,.25,.12,16),brass,xw,3.34,4.16)}
+   addMesh(g,new THREE.BoxGeometry(2.15,.24,1.15),stone,0,.12,4.65);
+   // Raised arched window surrounds and projecting sill boxes.
+   for(const wx of [-2.55,2.55]){
+    addMesh(g,new THREE.BoxGeometry(1.82,1.9,.18),frame,wx,4.55,4.14);
+    addMesh(g,new THREE.BoxGeometry(1.52,1.62,.12),glass3d,wx,4.55,4.26,false);
+    addMesh(g,new THREE.BoxGeometry(.13,1.62,.14),stone,wx,4.55,4.34);
+    addMesh(g,new THREE.BoxGeometry(1.52,.13,.14),stone,wx,4.55,4.34);
+    arch(g,wx,5.35,4.28,.78,trim,.13);
+    addMesh(g,new THREE.BoxGeometry(2.08,.22,.62),trim,wx,3.48,4.43);
+    addMesh(g,new THREE.BoxGeometry(1.86,.12,.42),sand,wx,3.61,4.46);
+   }
+   // Deep doorway, double timber leaves and brass handles.
+   addMesh(g,new THREE.BoxGeometry(2.25,2.75,.25),frame,0,1.45,4.18);
+   addMesh(g,new THREE.BoxGeometry(.98,2.48,.12),darkWood,-.51,1.45,4.34);
+   addMesh(g,new THREE.BoxGeometry(.98,2.48,.12),darkWood,.51,1.45,4.34);
+   addMesh(g,new THREE.BoxGeometry(.07,.42,.05),brass,-.1,1.35,4.43);
+   addMesh(g,new THREE.BoxGeometry(.07,.42,.05),brass,.1,1.35,4.43);
+   arch(g,0,2.84,4.32,1.08,trim,.16);
+   // Cornice bands and roof ornaments create a readable silhouette from the game camera.
+   addMesh(g,new THREE.BoxGeometry(10.5,.2,8.5),trim,0,7.02,0);
+   addMesh(g,new THREE.BoxGeometry(10.1,.12,.32),brass,0,7.16,4.05);
+   for(let i=-4;i<=4;i++){
+    const finial=addMesh(g,new THREE.SphereGeometry(.13,10,8),brass,i*1.05,7.35,4.08);
+   }
+   // Awning supports and hanging shop lanterns.
+   for(const lx of [-4.25,4.25]){
+    addMesh(g,new THREE.CylinderGeometry(.055,.075,1.55,10),brass,lx,2.9,5.12);
+    const lantern=new THREE.Group();lantern.position.set(lx,4.75,4.55);g.add(lantern);
+    addMesh(lantern,new THREE.OctahedronGeometry(.26,0),new THREE.MeshStandardMaterial({color:0xffd58b,emissive:0xff9d37,emissiveIntensity:.7}),0,0,0);
+    const light=new THREE.PointLight(0xffbd72,.35,6);light.position.y=-.15;lantern.add(light);
+   }
+   // Roof ridge and visible tiled eaves.
+   addMesh(g,new THREE.CylinderGeometry(.11,.11,10.8,12),brass,0,9.96,0);
+   for(let row=0;row<3;row++)for(let col=0;col<9;col++){
+    const tile=addMesh(g,new THREE.BoxGeometry(1.08,.11,.52),mat(row%2?0x80536c:0x95647b,.9),-4.32+col*1.08,7.55+row*.55,-3.25+row*.95);
+    tile.rotation.x=-.28;
+   }
+   return g;
+  }
+  shopDetail(-12,-12,0xb56d78);shopDetail(12,-12,0x9274ad);shopDetail(-12,12,0xa76e54);shopDetail(12,12,0x6f9b76);
+  // Raised stone walkways around the square: actual curb blocks and paving, not a background image.
+  const curbMat=mat(0x9d8066,.94),pathMat=mat(0xd9c6aa,.96);
+  for(const z of [-20,20]){addMesh(haretnaArt,new THREE.BoxGeometry(44,.22,.65),curbMat,0,.2,z,false);addMesh(haretnaArt,new THREE.BoxGeometry(42,.09,3.1),pathMat,0,.16,z+(z<0?1.8:-1.8),false)}
+  for(const x of [-20,20]){addMesh(haretnaArt,new THREE.BoxGeometry(.65,.22,44),curbMat,x,.2,0,false);addMesh(haretnaArt,new THREE.BoxGeometry(3.1,.09,42),pathMat,x+(x<0?1.8:-1.8),.16,0,false)}
+  // Four dimensional street lanterns with warm emissive glass and metal caps.
+  function streetLantern(x,z){
+   const g=new THREE.Group();g.position.set(x,0,z);haretnaArt.add(g);
+   addMesh(g,new THREE.CylinderGeometry(.13,.2,4.6,12),mat(0x394957,.58),0,2.3,0);
+   addMesh(g,new THREE.CylinderGeometry(.48,.38,.16,12),brass,0,4.45,0);
+   addMesh(g,new THREE.BoxGeometry(.78,.9,.78),new THREE.MeshPhysicalMaterial({color:0xffd58a,emissive:0xffa83f,emissiveIntensity:.7,transparent:true,opacity:.78,roughness:.2}),0,4.98,0);
+   addMesh(g,new THREE.ConeGeometry(.62,.55,8),mat(0x455365,.55),0,5.68,0);
+   const lamp=new THREE.PointLight(0xffc77c,.55,10);lamp.position.y=4.9;g.add(lamp);
+  }
+  [[-20,-9],[20,-9],[-20,9],[20,9],[-5,-20],[5,-20]].forEach(p=>streetLantern(...p));
+  // Sculpted palms: tapered trunks, layered fronds and visible leaf ribs.
+  function palm(x,z,scale=1){
+   const g=new THREE.Group();g.position.set(x,0,z);g.scale.setScalar(scale);haretnaArt.add(g);
+   addMesh(g,new THREE.CylinderGeometry(.22,.38,4.8,12),mat(0x896044,.95),0,2.4,0);
+   for(let i=0;i<9;i++){
+    const a=i*Math.PI*2/9,frond=new THREE.Group();frond.rotation.y=a;frond.position.set(0,4.55,0);g.add(frond);
+    const leaf=addMesh(frond,new THREE.ConeGeometry(.22,3.2,8),mat(i%2?0x4f986b:0x68a96e,.9),0,-.55,1.25);leaf.rotation.x=Math.PI/2.35;
+    const rib=addMesh(frond,new THREE.CylinderGeometry(.035,.055,2.8,7),mat(0xb4a16b,.9),0,-.15,1.15);rib.rotation.x=Math.PI/2.35;
+   }
+  }
+  [[-19,-18],[19,-18],[-19,18],[19,18],[-23,0],[23,0]].forEach((p,i)=>palm(p[0],p[1],i<4?1:.9));
+  // Raised flower beds with stone borders, layered shrubs and individual blooms.
+  function gardenBed(x,z){
+   const g=new THREE.Group();g.position.set(x,0,z);haretnaArt.add(g);
+   addMesh(g,new THREE.BoxGeometry(5.2,.36,2.2),stone,0,.2,0);
+   addMesh(g,new THREE.BoxGeometry(4.8,.24,1.8),mat(0x594b39),0,.42,0);
+   for(let i=0;i<11;i++){
+    const xx=-2.05+i*.41;
+    addMesh(g,new THREE.SphereGeometry(.42,10,8),mat(i%2?0x57956a:0x70aa73),xx,.85,(i%2?-.28:.28));
+    const bloom=addMesh(g,new THREE.SphereGeometry(.12,8,7),mat([0xe9a1b7,0xf1ca76,0xb8a1e7][i%3]),xx,.99,0);
+   }
+  }
+  gardenBed(-20,-5);gardenBed(20,5);gardenBed(-5,20);gardenBed(5,-20);
+ }catch(e){console.error('Haretna 3D architecture pass safely skipped',e)}
+})();
+
 /* HARETNA DISTRICT FINISH PASS — cohesive floors and detailed storefront facades */
 (()=>{
  try{
